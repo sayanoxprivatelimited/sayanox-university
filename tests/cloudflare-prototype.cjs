@@ -30,7 +30,7 @@ const db = {prepare:sql => new Statement(sql), async batch(statements) { databas
  assert.equal(first.status,201); assert.match(first.json.token,/^su_dev_[0-9a-f]{64}$/); assert.notEqual(first.json.token,second.json.token);
  const token = first.json.token, token2 = second.json.token;
  assert.equal(database.prepare('SELECT count(*) AS n FROM accounts WHERE token_hash = ?').get(token).n,0);
- const backup = {format:'sayanox-learning-backup',version:1,createdAt:'2026-01-01T00:00:00.000Z',data:{'sayanox-notes-python-0':'private','sayanox-editor-font-size':'18','sayanox-editor-wrap':'off'}}, another = {format:'sayanox-learning-backup',version:1,data:{'sayanox-notes-python-0':'other'}};
+ const backup = {format:'sayanox-learning-backup',version:1,createdAt:'2026-01-01T00:00:00.000Z',data:{'sayanox-notes-python-0':'private','sayanox-editor-font-size':'18','sayanox-editor-wrap':'off','sayanox-advanced-last-v1':'{"course":"python-intermediate","index":0}','sayanox-advanced-portfolio-v1':'{"python-intermediate":"https://example.com/project"}'}}, another = {format:'sayanox-learning-backup',version:1,data:{'sayanox-notes-python-0':'other'}};
  assert.deepEqual((await call('/api/dev/backup',{token})).json,{revision:0,backup:null});
  assert.deepEqual((await call('/api/dev/backup',{method:'PUT',token,body:{revision:0,backup}})).json,{revision:1});
  assert.deepEqual((await call('/api/dev/backup',{token})).json,{revision:1,backup});
@@ -52,7 +52,9 @@ const db = {prepare:sql => new Statement(sql), async batch(statements) { databas
  const publicRecord = await call('/api/dev/certificates/'+cert.json.id);
  assert.equal(publicRecord.json.studentName,'<script>alert(1)</script>'); assert.match(publicRecord.json.notice,/does not verify identity/);
  assert.equal(publicRecord.json.course,'Python Basics'); assert.equal(publicRecord.json.token,undefined);
- for (let i=0;i<2;i++) assert.equal((await call('/api/dev/certificates',{method:'POST',token,body:{studentName:'Person',courseId:'web',publicConsent:true}})).status,201);
+ for (const courseId of ['python-intermediate','intermediate-programme-v1']) { const issued = await call('/api/dev/certificates',{method:'POST',token:token2,body:{studentName:'Test learner',courseId,publicConsent:true}}); assert.equal(issued.status,201); const record = await call('/api/dev/certificates/'+issued.json.id); assert.equal(record.status,200); assert.match(record.json.notice,/does not verify identity, completion/); assert.match(record.json.course,/Python Intermediate|Intermediate Learning Programme/); }
+
+ for (let i=0;i<11;i++) assert.equal((await call('/api/dev/certificates',{method:'POST',token,body:{studentName:'Person',courseId:'web',publicConsent:true}})).status,201);
  assert.equal((await call('/api/dev/certificates',{method:'POST',token,body:{studentName:'Person',courseId:'web',publicConsent:true}})).status,429);
  assert.equal((await call('/api/dev/certificates/SUP-00000000000000000000000000000000')).status,404);
  assert.equal((await call('/api/dev/account',{method:'DELETE',token})).json.deleted,true);
