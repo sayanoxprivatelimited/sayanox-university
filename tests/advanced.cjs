@@ -25,4 +25,9 @@ if(cp.spawnSync('gcc',['--version'],{stdio:'ignore'}).status===0){
  try{for(const [i,lesson] of courses[2].lessons.entries()) { const src=path.join(dir,`${i}.c`),bin=path.join(dir,`${i}`);fs.writeFileSync(src,lesson.code);cp.execFileSync('gcc',['-std=c11','-Wall','-Wextra','-Werror',src,'-o',bin]);assert.equal(cp.execFileSync(bin,[],{encoding:'utf8'}),['2\n','C: 25\n','study\n','7\n','42\n'][i]); }}finally{fs.rmSync(dir,{recursive:true,force:true});}
 }
 const html=fs.readFileSync('advanced/index.html','utf8');assert(html.includes('Publicly verifiable certificates for these paths are not available yet'));assert(!html.includes('verified certificate available'));
+assert.equal((html.match(/data-portfolio=\"/g)||[]).length,7);
+assert.equal((html.match(/class=\"quiz-feedback\"/g)||[]).length,21);
+assert.equal((html.match(/data-course-summary/g)||[]).length,7);
+assert(html.includes('id=\"advanced-resume\"'));
+
 console.log('Advanced curriculum, static generation and runnable Python/C examples passed.');

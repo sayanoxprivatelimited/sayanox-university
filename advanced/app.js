@@ -1,8 +1,9 @@
 (() => {
-  const keys = {lessons:'sayanox-advanced-progress-v1', projects:'sayanox-advanced-projects-v1', scores:'sayanox-advanced-scores-v1'};
+  const keys = {lessons:'sayanox-advanced-progress-v1', projects:'sayanox-advanced-projects-v1', scores:'sayanox-advanced-scores-v1', last:'sayanox-advanced-last-v1', portfolios:'sayanox-advanced-portfolio-v1'};
   const boxes = [...document.querySelectorAll('[data-complete]')];
   const projects = [...document.querySelectorAll('[data-project]')];
   const quizzes = [...document.querySelectorAll('[data-quiz]')];
+  const portfolios = [...document.querySelectorAll('[data-portfolio]')];
   const cards = [...document.querySelectorAll('[data-course]')];
   const status = document.getElementById('advanced-save-status');
   const progress = document.getElementById('advanced-progress');
@@ -14,8 +15,8 @@
     } catch { status.textContent = 'Browser storage is unavailable or invalid; progress may not be saved.'; return {}; }
   }
   function save(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); status.textContent = 'Progress saved in this browser. Clearing site data can remove it.'; }
-    catch { status.textContent = 'Could not save progress. Your changes may be lost when you leave.'; }
+    try { localStorage.setItem(key, JSON.stringify(value)); status.textContent = 'Learning data saved in this browser. Clearing site data can remove it.'; return true; }
+    catch { status.textContent = 'Could not save learning data. Your changes may be lost when you leave.'; return false; }
   }
   function selections(items, attribute) {
     const result = Object.create(null);
@@ -23,6 +24,29 @@
     return result;
   }
   const saved = read(keys.lessons), savedProjects = read(keys.projects), savedScores = read(keys.scores);
+  let last = read(keys.last);
+  const resume = document.getElementById('advanced-resume');
+  const lessons = [...document.querySelectorAll('.advanced-lesson')];
+  function updateResume() {
+    const lesson = lessons.find(item => item.closest('[data-course]').dataset.course === last.course && Number(item.dataset.lesson) === last.index);
+    if (!lesson) { resume.hidden = true; return; }
+    resume.href = `#${lesson.id}`;
+    resume.textContent = `Continue: ${lesson.querySelector('summary').textContent.trim()} →`;
+    resume.hidden = false;
+  }
+  for (const lesson of lessons) lesson.querySelector(':scope > details').addEventListener('toggle', event => {
+    if (!event.target.open) return;
+    last = {course:lesson.closest('[data-course]').dataset.course, index:Number(lesson.dataset.lesson)};
+    save(keys.last, last); updateResume();
+  });
+  resume.addEventListener('click', () => {
+    const lesson = lessons.find(item => item.closest('[data-course]').dataset.course === last.course && Number(item.dataset.lesson) === last.index);
+    if (!lesson) return;
+    const search = document.getElementById('advanced-search');
+    if (search.value) { search.value = ''; search.dispatchEvent(new Event('input')); }
+    lesson.querySelector(':scope > details').open = true;
+  });
+  updateResume();
   for (const box of boxes) { box.closest('label').hidden = false; box.checked = Array.isArray(saved[box.dataset.complete]) && saved[box.dataset.complete].includes(Number(box.dataset.index)); }
   for (const box of projects) { box.hidden = false; box.checked = Array.isArray(savedProjects[box.dataset.project]) && savedProjects[box.dataset.project].includes(Number(box.dataset.index)); }
   for (const form of quizzes) {
@@ -34,20 +58,60 @@
       const data = new FormData(form), fields = [...form.querySelectorAll('fieldset')];
       if (fields.some((_, i) => data.get(`q${i}`) === null)) { form.querySelector('[data-quiz-result]').textContent = 'Choose an answer for every question.'; return; }
       let score = 0;
-      fields.forEach((field, i) => { if (Number(data.get(`q${i}`)) === Number(field.dataset.answer)) score++; field.querySelector('.quiz-explanation').hidden = false; });
-      const scores = read(keys.scores); scores[form.dataset.quiz] = score; save(keys.scores, scores);
+      fields.forEach((field, i) => {
+        const correct = Number(field.dataset.answer), isCorrect = Number(data.get(`q${i}`)) === correct;
+        if (isCorrect) score++;
+        const feedback = field.querySelector('.quiz-feedback');
+        const correctLabel = field.querySelector(`input[value="${correct}"]`).closest('label').textContent.trim();
+        feedback.textContent = isCorrect ? 'Correct.' : `Not quite. Correct answer: ${correctLabel}`;
+        feedback.hidden = false;
+        field.querySelector('.quiz-explanation').hidden = false;
+      });
+      savedScores[form.dataset.quiz] = score; save(keys.scores, savedScores); update();
       form.querySelector('[data-quiz-result]').textContent = `Score: ${score} / ${fields.length}. Review the explanations and try again. This is practice, not a verified assessment.`;
+    });
+  }
+  function safeURL(value) {
+    if (typeof value !== 'string' || value.length > 2048) return null;
+    try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null; }
+    catch { return null; }
+  }
+  const storedLinks = read(keys.portfolios);
+  const links = Object.create(null);
+  for (const form of portfolios) { const value = safeURL(storedLinks[form.dataset.portfolio]); if (value) links[form.dataset.portfolio] = value; }
+  function displayLink(form) {
+    const value = links[form.dataset.portfolio], link = form.querySelector('[data-portfolio-link]');
+    form.querySelector('input').value = value || '';
+    if (value) { link.href = value; link.hidden = false; } else { link.removeAttribute('href'); link.hidden = true; }
+  }
+  for (const form of portfolios) {
+    form.hidden = false; displayLink(form);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const input = form.querySelector('input').value.trim(), result = form.querySelector('[data-portfolio-status]');
+      const url = input ? safeURL(input) : null;
+      if (input && !url) { result.textContent = 'Enter an HTTP or HTTPS URL without embedded credentials.'; return; }
+      const next = Object.assign(Object.create(null), links);
+      if (url) next[form.dataset.portfolio] = url; else delete next[form.dataset.portfolio];
+      if (!save(keys.portfolios, next)) { result.textContent = 'Could not save your project link in this browser.'; return; }
+      if (url) links[form.dataset.portfolio] = url; else delete links[form.dataset.portfolio];
+      displayLink(form); result.textContent = url ? 'Project link saved locally.' : 'Project link removed.';
     });
   }
   function update() {
     for (const card of cards) {
       const group = [...card.querySelectorAll('[data-complete]')];
-      card.querySelector('[data-course-progress]').textContent = `${group.filter(box => box.checked).length} / ${group.length} completed`;
+      card.querySelector('[data-course-progress]').textContent = `${group.filter(box => box.checked).length} / ${group.length} lessons completed`;
+      const tasks = [...card.querySelectorAll('[data-project]')], form = card.querySelector('[data-quiz]'), count = form.querySelectorAll('fieldset').length;
+      const score = savedScores[card.dataset.course], summary = card.querySelector('[data-course-summary]');
+      const quiz = Number.isInteger(score) && score >= 0 && score <= count ? `Last practice quiz: ${score}/${count}` : 'Practice quiz not attempted';
+      summary.textContent = `Project checklist: ${tasks.filter(item => item.checked).length}/${tasks.length} · ${quiz}`;
+      summary.hidden = false;
     }
     progress.textContent = `${boxes.filter(box => box.checked).length} / ${boxes.length} lessons completed · self-reported`;
   }
   for (const box of boxes) box.addEventListener('change', () => { save(keys.lessons, selections(boxes, 'complete')); update(); });
-  for (const box of projects) box.addEventListener('change', () => save(keys.projects, selections(projects, 'project')));
+  for (const box of projects) box.addEventListener('change', () => { save(keys.projects, selections(projects, 'project')); update(); });
   document.getElementById('advanced-search').addEventListener('input', event => {
     const terms = event.target.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     let found = 0;

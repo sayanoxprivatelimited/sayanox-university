@@ -4,7 +4,7 @@ const backupVersion = 1;
 const backupMaxBytes = 8 * 1024 * 1024;
 
 function backupKeys() {
-  const keys = ['sayanox-progress-v1', 'sayanox-quiz-scores', 'sayanox-bookmarks', 'sayanox-last-course', 'sayanox-certificates-v1', 'sayanox-study-v1', 'sayanox-lesson-language', 'sayanox-weekly-goal', 'sayanox-editor-font-size', 'sayanox-editor-wrap', 'sayanox-advanced-progress-v1', 'sayanox-advanced-projects-v1', 'sayanox-advanced-scores-v1'];
+  const keys = ['sayanox-progress-v1', 'sayanox-quiz-scores', 'sayanox-bookmarks', 'sayanox-last-course', 'sayanox-certificates-v1', 'sayanox-study-v1', 'sayanox-lesson-language', 'sayanox-weekly-goal', 'sayanox-editor-font-size', 'sayanox-editor-wrap', 'sayanox-advanced-progress-v1', 'sayanox-advanced-projects-v1', 'sayanox-advanced-scores-v1', 'sayanox-advanced-last-v1', 'sayanox-advanced-portfolio-v1'];
   for (const course of courses) {
     keys.push(`sayanox-project-${course.id}`);
     if (codeChallenges[course.id]) codeChallenges[course.id].forEach((_, index) => keys.push(challengeKey(course, index)));
@@ -41,6 +41,18 @@ function validateBackup(backup) {
         const limit = advancedCatalog[id][field];
         return !Array.isArray(entries) || entries.length > limit || new Set(entries).size !== entries.length || entries.some(i => !Number.isInteger(i) || i < 0 || i >= limit);
       })) throw new Error('Invalid intermediate learning data.');
+    }
+    if (key === 'sayanox-advanced-last-v1') {
+      const data = parseBackupValue(value, 'intermediate resume location');
+      if (!validObject(data) || Object.keys(data).length !== 2 || typeof data.course !== 'string' || !Object.hasOwn(advancedCatalog, data.course) || !Number.isInteger(data.index) || data.index < 0 || data.index >= advancedCatalog[data.course].lessons) throw new Error('Invalid intermediate resume location.');
+    }
+    if (key === 'sayanox-advanced-portfolio-v1') {
+      const data = parseBackupValue(value, 'intermediate project links');
+      const validLink = link => {
+        if (typeof link !== 'string' || link.length > 2048) return false;
+        try { const url = new URL(link); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password; } catch { return false; }
+      };
+      if (!validObject(data) || Object.entries(data).some(([id, link]) => !Object.hasOwn(advancedCatalog, id) || !validLink(link))) throw new Error('Invalid intermediate project links.');
     }
     if (key === 'sayanox-progress-v1') {
       const data = parseBackupValue(value, 'lesson progress');

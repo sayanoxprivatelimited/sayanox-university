@@ -288,7 +288,12 @@ disposable browser worker; most examples still require external tools. These are
 introductory guides to intermediate topics, not a complete professional
 curriculum. Lesson and project completion are self-reported and stored in browser
 local storage; quiz scores and progress are included in learning-data backups.
-Importing an older backup that omits intermediate keys preserves that progress.
+The intermediate page can resume the last opened lesson, show lesson and project
+progress and the latest practice quiz score, provide per-question feedback, and
+store an optional project link locally. Project links and resume position are
+included in the unencrypted learning-data backup. A saved link is not published
+or verified. Importing an older backup that omits intermediate keys preserves
+that data.
 Certificates for these paths and public issuance verification are not yet implemented.
 The desired guest issuance model cannot independently verify identity or actual
 completion. A live issuance service requires durable storage, abuse controls,
@@ -296,3 +301,15 @@ public-record consent, operational and security review, and deployment access.
 Edit `advanced/content.json` or `advanced/enrichment.json`, then run
 `node scripts/update-advanced.cjs` and `node tests/advanced.cjs`. Append lessons rather than reordering them: browser
 progress currently uses course IDs and lesson indices.
+
+A representative comparison with major learning platforms, the gaps and the
+prioritised improvements are documented in [`docs/learning-platform-review.md`](docs/learning-platform-review.md).
+
+### Learning routes and independent projects
+
+The home page links to beginner courses, seven intermediate topic paths, and
+`learning-paths/`, a no-JavaScript project guide. Three original briefs connect
+backend, web and data/operations study to concrete acceptance checks. These
+projects are independent practice: the site does not host, submit or grade them.
+The guide is not a complete advanced curriculum. See
+`docs/learning-platform-review.md` for the Cisco/IBM comparison and limitations.

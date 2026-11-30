@@ -40,7 +40,10 @@ placeholder buttons or promises of accreditation.
   Python, backend, systems, web, DevOps and practical AI; these are starting
   guides, not full coverage. Each path has a guided project and practice quiz,
   with selected Python examples runnable in a browser worker. Intermediate
-  progress, project checks and quiz scores can be backed up locally. Other
+  progress, project checks and quiz scores can be backed up locally. Learners
+  can resume the last opened lesson, review question-level feedback and save
+  an optional project link locally; these links are not published or verified.
+  Other
   inclusive media remain planned.
 
 ## Motivation and UI — local-first increment

@@ -10,7 +10,7 @@ let printed = false;
 const store = new Map();
 let fakeAnswers = ['0','0','0','0','0','0','0','0'];
 class FakeFormData { get(key) { return fakeAnswers[Number(key.replace('question',''))] ?? null; } }
-const context = {document:{getElementById:el,querySelectorAll:()=>filters,createTreeWalker:()=>({nextNode(){return false}}),createElement:()=>({textContent:'',className:''}),createTextNode:text=>({textContent:text})},localStorage:{getItem(key){return store.has(key) ? store.get(key) : null},setItem(key,value){store.set(key,value)},removeItem(key){store.delete(key)}},window:{print(){printed=true},confirm(){return true},location:{search:''}},URLSearchParams,FormData:FakeFormData,crypto:{getRandomValues(a){a.fill(12);return a}},Intl,Date,console,setTimeout,clearTimeout};
+const context = {document:{getElementById:el,querySelectorAll:()=>filters,createTreeWalker:()=>({nextNode(){return false}}),createElement:()=>({textContent:'',className:''}),createTextNode:text=>({textContent:text})},localStorage:{getItem(key){return store.has(key) ? store.get(key) : null},setItem(key,value){store.set(key,value)},removeItem(key){store.delete(key)}},window:{print(){printed=true},confirm(){return true},location:{search:''}},URL,URLSearchParams,FormData:FakeFormData,crypto:{getRandomValues(a){a.fill(12);return a}},Intl,Date,console,setTimeout,clearTimeout};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('course-details.js','utf8'), context);
 vm.runInContext(fs.readFileSync('quizzes.js','utf8'), context);
@@ -196,10 +196,18 @@ assert.equal(backup.data['unrelated-app-key'], undefined);
 store.set('sayanox-advanced-progress-v1','{"python-intermediate":[0,8]}');
 store.set('sayanox-advanced-projects-v1','{"python-intermediate":[0,1]}');
 store.set('sayanox-advanced-scores-v1','{"python-intermediate":2}');
+store.set('sayanox-advanced-last-v1','{"course":"python-intermediate","index":8}');
+store.set('sayanox-advanced-portfolio-v1','{"python-intermediate":"https://example.com/my-project"}');
 const advancedBackup = vm.runInContext('collectBackup()', context);
 assert.equal(advancedBackup.data['sayanox-advanced-progress-v1'], '{"python-intermediate":[0,8]}');
 assert.equal(advancedBackup.data['sayanox-advanced-projects-v1'], '{"python-intermediate":[0,1]}');
 assert.equal(advancedBackup.data['sayanox-advanced-scores-v1'], '{"python-intermediate":2}');
+assert.equal(advancedBackup.data['sayanox-advanced-last-v1'], '{"course":"python-intermediate","index":8}');
+assert.equal(advancedBackup.data['sayanox-advanced-portfolio-v1'], '{"python-intermediate":"https://example.com/my-project"}');
+assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-last-v1':'{"course":"python-intermediate","index":999}'}})`,context), /Invalid intermediate resume/);
+assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-portfolio-v1':'{"python-intermediate":"javascript:alert(1)"}'}})`,context), /Invalid intermediate project links/);
+assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-portfolio-v1':'{"python-intermediate":"https://name:secret@example.com/"}'}})`,context), /Invalid intermediate project links/);
+
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-progress-v1':'{"python-intermediate":[999]}'}})`,context), /Invalid intermediate/);
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-projects-v1':'{"python-intermediate":[0,0]}'}})`,context), /Invalid intermediate/);
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-scores-v1':'{"python-intermediate":4}'}})`,context), /Invalid intermediate/);
@@ -208,6 +216,8 @@ assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version
 context.advancedBackup = advancedBackup;
 vm.runInContext('restoreBackup({})',context);
 assert.equal(store.get('sayanox-advanced-progress-v1'),'{"python-intermediate":[0,8]}');
+assert.equal(store.get('sayanox-advanced-last-v1'),'{"course":"python-intermediate","index":8}');
+assert.equal(store.get('sayanox-advanced-portfolio-v1'),'{"python-intermediate":"https://example.com/my-project"}');
 store.set('sayanox-advanced-progress-v1','{"python-intermediate":[1]}');
 vm.runInContext('restoreBackup(advancedBackup.data)',context);
 assert.equal(store.get('sayanox-advanced-progress-v1'),'{"python-intermediate":[0,8]}');

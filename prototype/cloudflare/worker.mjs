@@ -13,7 +13,7 @@ const awards = Object.freeze({...courses,
   'intermediate-programme-v1':'Intermediate Learning Programme (version 1)'
 });
 const maxBody = 128 * 1024;
-const backupFixedKeys = new Set(['sayanox-progress-v1','sayanox-quiz-scores','sayanox-bookmarks','sayanox-last-course','sayanox-certificates-v1','sayanox-study-v1','sayanox-lesson-language','sayanox-weekly-goal','sayanox-editor-font-size','sayanox-editor-wrap','sayanox-advanced-progress-v1','sayanox-advanced-projects-v1','sayanox-advanced-scores-v1']);
+const backupFixedKeys = new Set(['sayanox-progress-v1','sayanox-quiz-scores','sayanox-bookmarks','sayanox-last-course','sayanox-certificates-v1','sayanox-study-v1','sayanox-lesson-language','sayanox-weekly-goal','sayanox-editor-font-size','sayanox-editor-wrap','sayanox-advanced-progress-v1','sayanox-advanced-projects-v1','sayanox-advanced-scores-v1','sayanox-advanced-last-v1','sayanox-advanced-portfolio-v1']);
 function validBackupKey(key) {
   if (backupFixedKeys.has(key)) return true;
   const match = /^sayanox-(project|notes|draft|challenge)-([a-z]+)(?:-(\d+))?$/.exec(key);
