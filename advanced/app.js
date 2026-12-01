@@ -118,6 +118,11 @@
     for (const card of cards) { card.hidden = !terms.every(term => card.textContent.toLocaleLowerCase().includes(term)); if (!card.hidden) found++; }
     document.getElementById('advanced-empty').hidden = found !== 0;
   });
+  // A directory link must remain usable even if a prior search hid its destination.
+  document.querySelectorAll('.path-directory a').forEach(link => link.addEventListener('click', () => {
+    const search = document.getElementById('advanced-search');
+    if (search.value) { search.value = ''; search.dispatchEvent(new Event('input')); }
+  }));
   let worker = null, timer = null;
   function stop() { if (worker) worker.terminate(); worker = null; clearTimeout(timer); timer = null; }
   document.addEventListener('click', event => {

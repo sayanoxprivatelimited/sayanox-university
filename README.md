@@ -278,11 +278,11 @@ may include idle time. No data is synced to a server. Backups are unencrypted.
 
 ## Intermediate learning paths
 
-The English `advanced/` page contains 42 example-led lessons across
+The English `advanced/` page contains 56 example-led lessons across
 seven paths: advanced Python, Python backend, C, Rust, JavaScript/React, DevOps
 and practical AI. Examples may require local compilers, frameworks, network
 access or separately installed tools.
-Each path includes a guided project and an optional, locally scored three-question
+Each path lists learning outcomes and includes a guided project and an optional, locally scored three-question
 practice quiz with public answers. Selected Python examples can run in a
 disposable browser worker; most examples still require external tools. These are
 introductory guides to intermediate topics, not a complete professional

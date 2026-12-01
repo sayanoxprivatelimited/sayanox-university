@@ -208,6 +208,8 @@ assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-portfolio-v1':'{"python-intermediate":"javascript:alert(1)"}'}})`,context), /Invalid intermediate project links/);
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-portfolio-v1':'{"python-intermediate":"https://name:secret@example.com/"}'}})`,context), /Invalid intermediate project links/);
 
+// New lessons are appended; previously exported indices still validate.
+vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-progress-v1':'{"python-intermediate":[0,11]}','sayanox-advanced-last-v1':'{"course":"python-intermediate","index":11}'}})`,context);
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-progress-v1':'{"python-intermediate":[999]}'}})`,context), /Invalid intermediate/);
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-projects-v1':'{"python-intermediate":[0,0]}'}})`,context), /Invalid intermediate/);
 assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-scores-v1':'{"python-intermediate":4}'}})`,context), /Invalid intermediate/);
