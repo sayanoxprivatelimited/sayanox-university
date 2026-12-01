@@ -8,7 +8,7 @@ curriculum text, design assets or proprietary code were copied.
 | --- | --- | --- |
 | [freeCodeCamp](https://www.freecodecamp.org/) | Project-based coding, browser practice and certificates tied to tested projects. | The site has beginner challenges and selected intermediate Python examples. Intermediate projects are self-reported checklists, not automated project assessments; build more runnable projects and tests over time. |
 | [The Odin Project FAQ](https://www.theodinproject.com/faq) | A structured path with projects, local tools, Git and portfolio work. | Paths have prerequisites and guided projects, but no hosted portfolio or project review. Learners can now save one optional project link locally per intermediate path. |
-| [Codecademy ML path](https://www.codecademy.com/learn/paths/machine-learning-engineer) | A visible syllabus, assessment and portfolio project. Some features require Pro. | Seven intermediate paths contain 42 concise lessons, a guided checklist and a small optional quiz. Scope and depth remain much smaller; the quiz is not a verified exam. |
+| [Codecademy ML path](https://www.codecademy.com/learn/paths/machine-learning-engineer) | A visible syllabus, assessment and portfolio project. Some features require Pro. | Seven intermediate paths contain 56 concise lessons, a guided checklist and a small optional quiz. Scope and depth remain much smaller; the quiz is not a verified exam. |
 | [Coursera sample course](https://www.coursera.org/learn/introduction-to-project-management) | The sample course lists learning outcomes, modules and both practice and graded assignments. | Prerequisites, lesson content and optional practice exist, but instructor-created, graded assignments and structured feedback do not. Quiz feedback now distinguishes correct and incorrect answers. |
 | [Moodle activity completion](https://docs.moodle.org/503/en/Using_Activity_completion) | Activity completion indicators and criteria give learners a view of progress. | Intermediate paths now show lesson and project-checklist counts and the latest practice score. These are editable local records and do not establish completion. |
 | [edX product overview](https://www.edx.org/about-us/products) | Differentiates courses and verified-certificate programmes. | Real issuance verification, assessment and identity safeguards remain unavailable. Existing certificate format checks are not issuance verification. Do not claim equivalence. |
@@ -24,7 +24,17 @@ curriculum text, design assets or proprietary code were copied.
 The redesign is original; it does not use Cisco or IBM branding or course assets.
 A full advanced curriculum, assessed labs and production credential service remain future work.
 
-## Current increment
+## Latest curriculum and discovery update
+
+- Present all seven paths in a responsive directory, with practice outcomes,
+  prerequisites, setup and lesson counts visible before the syllabus.
+- Append two English lessons per path: examples, walkthroughs, exercises and
+  self-checks cover validation, reliability, ownership, accessibility and data
+  evaluation. Existing lesson IDs and saved progress are preserved.
+- These 56 short lessons do not replace full courses or verified assessments.
+  No Cisco or IBM credentials, simulators or partnerships are implied.
+
+## Previous increment
 
 - Continue the last opened intermediate lesson, including after a refresh.
 - Show project checklist counts and the latest practice quiz score per path.

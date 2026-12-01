@@ -36,7 +36,7 @@ placeholder buttons or promises of accreditation.
   be completed to unlock creation of a new certificate.
 - This is not a complete multilingual curriculum or a professional translation
   review. Remaining courses, the interface and full lesson text remain English.
-  The separate intermediate paths now offer 42 English lessons across
+  The separate intermediate paths now offer 56 English lessons across
   Python, backend, systems, web, DevOps and practical AI; these are starting
   guides, not full coverage. Each path has a guided project and practice quiz,
   with selected Python examples runnable in a browser worker. Intermediate
