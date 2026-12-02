@@ -1,0 +1,76 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization",
+      "name": "Sayanox University",
+      "url": "https://sayanox-university.sayanox-official-858.workers.dev/",
+      "logo": "https://sayanox-university.sayanox-official-858.workers.dev/favicon.svg",
+      "email": "sayanox.official@gmail.com",
+      "founder": {
+        "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#founder"
+      },
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Sayanox Private Limited",
+        "url": "https://sayanox-enterprises-private-limited.vercel.app/"
+      },
+      "sameAs": [
+        "https://github.com/sayan9168",
+        "https://github.com/sayan9168/sayanox",
+        "https://www.instagram.com/sayanoxprivatelimited/",
+        "https://sayanox-enterprises-private-limited.vercel.app/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#founder",
+      "name": "Sayan Mahata",
+      "alternateName": "Sayan The Researcher",
+      "url": "https://sayan9168.github.io/",
+      "image": "https://github.com/sayan9168.png",
+      "email": "sayanox.official@gmail.com",
+      "jobTitle": "Founder & Researcher",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Sayanox Private Limited",
+        "url": "https://sayanox-enterprises-private-limited.vercel.app/"
+      },
+      "sameAs": [
+        "https://github.com/sayan9168",
+        "https://x.com/notfound_sayan",
+        "https://www.instagram.com/_sayyyyan/",
+        "https://www.linkedin.com/in/sayan-mahata-a8b321391",
+        "https://orcid.org/0009-0002-3491-6570",
+        "https://sayan9168.github.io/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#website",
+      "url": "https://sayanox-university.sayanox-official-858.workers.dev/",
+      "name": "Sayanox University",
+      "inLanguage": ["en", "bn"],
+      "publisher": {
+        "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Sayanox University Free Programming Courses",
+      "itemListElement": [
+        { "@type": "Course", "position": 1, "name": "Python Basics", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 2, "name": "Getting Started with Rust", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 3, "name": "C Programming", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 4, "name": "HTML & CSS Essentials", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 5, "name": "JavaScript Basics", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 6, "name": "Computer Science Foundations", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 7, "name": "Go Fundamentals", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 8, "name": "SQL & Databases", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 9, "name": "Git & Collaboration", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } },
+        { "@type": "Course", "position": 10, "name": "AI Foundations", "isAccessibleForFree": true, "provider": { "@id": "https://sayanox-university.sayanox-official-858.workers.dev/#organization" } }
+      ]
+    }
+  ]
+}

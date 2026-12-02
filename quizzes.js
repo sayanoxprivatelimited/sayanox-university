@@ -125,3 +125,39 @@ const additionalQuestions = {
   ]
 };
 for (const [id, extra] of Object.entries(additionalQuestions)) quizzes[id].push(...extra);
+quizzes.typescript = [
+  { question:'What does TypeScript add to JavaScript?', options:['Static type checking','A new browser engine','Database hosting'], answer:0, explanation:'TypeScript adds static types that are checked at compile time.' }
+];
+quizzes.devops = [
+  { question:'What does a Dockerfile define?', options:['Steps to build a container image','A CSS stylesheet','A SQL database'], answer:0, explanation:'A Dockerfile contains instructions to build a Docker image.' }
+];
+quizzes.security = [
+  { question:'Which header helps prevent clickjacking?', options:['X-Frame-Options: DENY','Content-Type: text/html','Accept-Language: en'], answer:0, explanation:'X-Frame-Options: DENY prevents your site from being embedded in iframes.' }
+];
+quizzes.react = [
+  { question:'Which hook manages local component state in React?', options:['useState','useFetch','useClass'], answer:0, explanation:'useState returns a state value and a setter function.' }
+];
+quizzes.nodejs = [
+  { question:'Which built-in Node.js module creates HTTP servers?', options:['node:http','node:dom','node:css'], answer:0, explanation:'node:http provides HTTP server and client functionality.' }
+];
+quizzes.linux = [
+  { question:'Which command makes a script executable?', options:['chmod +x script.sh','ls -la script.sh','cat script.sh'], answer:0, explanation:'chmod +x adds execute permission to the file.' }
+];
+quizzes.dsa = [
+  { question:'What is the average lookup time of a hash map?', options:['O(1)','O(n^2)','O(n log n)'], answer:0, explanation:'Hash maps provide O(1) average-case lookup.' }
+];
+quizzes.sysdesign = [
+  { question:'Which component distributes incoming traffic across multiple servers?', options:['Load Balancer','DNS TXT record','CSS Grid'], answer:0, explanation:'A Load Balancer routes requests across healthy backend servers.' }
+];
+quizzes.cloud = [
+  { question:'What is the smallest deployable unit in Kubernetes?', options:['Pod','Dockerfile','Subnet'], answer:0, explanation:'A Pod is the smallest deployable unit in Kubernetes.' }
+];
+quizzes.sayanox = [{ question:'Who created the Sayanox programming language?', options:['Sayan Mahata','Linus Torvalds','Guido van Rossum'], answer:0, explanation:'Sayanox was created by Sayan Mahata.' }];
+quizzes.nextjs = [{ question:'Where do Next.js Server Components render?', options:['On the server','Only in CSS','In SQLite'], answer:0, explanation:'Server Components render on the server.' }];
+quizzes.postgres = [{ question:'What does ACID guarantee in PostgreSQL?', options:['Reliable transactions','Faster CSS','HTML validation'], answer:0, explanation:'ACID guarantees Atomicity, Consistency, Isolation, and Durability.' }];
+quizzes.llm = [{ question:'What does RAG stand for?', options:['Retrieval-Augmented Generation','Random Access Graph','Rapid API Gateway'], answer:0, explanation:'RAG retrieves relevant documents to ground LLM responses.' }];
+quizzes.networking = [{ question:'Which protocol encrypts HTTPS traffic?', options:['TLS','FTP','ARP'], answer:0, explanation:'TLS (Transport Layer Security) encrypts HTTPS traffic.' }];
+quizzes.graphql = [{ question:'What language defines a GraphQL API?', options:['SDL (Schema Definition Language)','SQL','YAML'], answer:0, explanation:'GraphQL uses Schema Definition Language (SDL).' }];
+quizzes.malware = [
+  { question:'Which type of malware spreads automatically across networks without needing a host file?', options:['Worm','Trojan','Adware'], answer:0, explanation:'A worm self-replicates across networks without attaching to a host file.' }
+];

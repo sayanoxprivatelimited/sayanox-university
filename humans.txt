@@ -1,0 +1,13 @@
+/* TEAM */
+  Founder & Creator: Sayan Mahata (Sayan The Researcher)
+  Organization: Sayanox Private Limited
+  Contact: sayanox.official@gmail.com
+  Twitter/X: @notfound_sayan
+  GitHub: https://github.com/sayan9168
+  ORCID: https://orcid.org/0009-0002-3491-6570
+  Location: India
+
+/* SITE */
+  Name: Sayanox University
+  Standards: HTML5, CSS3, ES6+, WCAG AA, Strict CSP
+  Languages: English, Bengali
