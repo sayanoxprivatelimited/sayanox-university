@@ -137,3 +137,56 @@
     }
   });
 })();
+
+(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    // Scroll progress bar
+    const bar = document.getElementById('scrollProgressBar');
+    if (bar) {
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? Math.min(100, Math.round((window.scrollY / h) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+      }, { passive: true });
+    }
+
+    // Pomodoro study timer
+    const display = document.getElementById('timerDisplay');
+    const startBtn = document.getElementById('timerStartBtn');
+    const resetBtn = document.getElementById('timerResetBtn');
+    if (display && startBtn && resetBtn) {
+      let seconds = 25 * 60;
+      let timerId = null;
+      const render = () => {
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        display.textContent = `${m}:${s}`;
+      };
+      startBtn.addEventListener('click', () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          startBtn.textContent = 'Resume Focus';
+        } else {
+          startBtn.textContent = 'Pause';
+          timerId = setInterval(() => {
+            if (seconds > 0) {
+              seconds -= 1;
+              render();
+            } else {
+              clearInterval(timerId);
+              timerId = null;
+              startBtn.textContent = 'Done!';
+            }
+          }, 1000);
+        }
+      });
+      resetBtn.addEventListener('click', () => {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        seconds = 25 * 60;
+        render();
+        startBtn.textContent = 'Start Focus';
+      });
+    }
+  });
+})();

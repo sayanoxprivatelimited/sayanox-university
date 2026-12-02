@@ -541,3 +541,27 @@ html[data-theme=dark] .faq-item p { color: #c2d8c4; }
 html[data-theme=dark] .section + .section {
   border-top-color: #2c4439;
 }
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-teal), var(--lime));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+.pomodoro-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pomodoro-box strong {
+  font: 800 26px var(--english);
+  color: var(--forest);
+  min-width: 82px;
+}
+html[data-theme=dark] .pomodoro-box strong { color: var(--lime); }
+#community-growth { margin-bottom: 18px; }
