@@ -190,3 +190,21 @@
     }
   });
 })();
+
+(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const hintBtn = document.getElementById('dailyHintBtn');
+    const ansBtn = document.getElementById('dailyAnswerBtn');
+    const feedback = document.getElementById('dailyFeedback');
+    if (hintBtn && feedback) {
+      hintBtn.addEventListener('click', () => {
+        feedback.textContent = 'Hint: It is a famous historical quirk in JavaScript from 1995—it does not return "null".';
+      });
+    }
+    if (ansBtn && feedback) {
+      ansBtn.addEventListener('click', () => {
+        feedback.textContent = 'Answer: "object" — because early JavaScript represented null as a null pointer (0x00).';
+      });
+    }
+  });
+})();
