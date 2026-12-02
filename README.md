@@ -1,315 +1,45 @@
 # Sayanox University
 
-> A free, self-paced introduction to programming and computer science.
+**Free, offline-capable programming & computer science learning platform** founded by **Sayan Mahata (Sayan The Researcher)** under **Sayanox Private Limited**.
 
-Most learning resources are either too academic (theory without practice) or too scattered (random tutorials).  
-**Sayanox University** is an introductory learning resource with short lessons and self-guided practice. The broader curriculum is a roadmap, not a complete set of courses.
-
----
-
-## Vision
-
-Build the kind of knowledge that lasts:
-
-- Strong fundamentals
-- Real-world engineering judgment
-- Ability to design, debug, and ship systems
-- Continuous improvement through deliberate practice
-
-This is not a tutorial dump. It is a **curriculum**.
+Live Site: https://sayanox-university.sayanox-official-858.workers.dev/
 
 ---
 
-## Learning Tracks
-
-| Track | Focus | Status |
-|-------|-------|--------|
-| **00 · Foundations** | How to learn, mental models, problem solving, tools | 🟡 In progress |
-| **01 · Programming Mastery** | Python deeply + one systems language (C/Go/Rust) | 🟡 Planned |
-| **02 · Computer Science Core** | Data structures, algorithms, complexity, discrete math | Planned; track directory not yet present |
-| **03 · Software Engineering** | Design, testing, architecture, code quality, collaboration | Planned; track directory not yet present |
-| **04 · Systems** | OS, networking, concurrency, databases, distributed systems | Planned; track directory not yet present |
-| **05 · Artificial Intelligence** | ML fundamentals, deep learning, LLMs, applied AI engineering | 🟡 Planned |
-| **06 · Projects & Capstones** | End-to-end projects | Planned; track directory not yet present |
+## Key Features
+- **27 Courses & 109+ Practical Lessons**: Python, JavaScript, Rust, C, Go, SQL, HTML & CSS, Git, AI Foundations, TypeScript, React, Node.js, Next.js, PostgreSQL, GraphQL, Docker & DevOps, Linux & Bash, Networking (Cisco-style), Data Structures & Algorithms, System Design, Cloud & Kubernetes, Cybersecurity Fundamentals, Malware & Threat Defense, Quantum Computing & Post-Quantum Cryptography, and Sayanox Language Basics.
+- **Industry-Style Specializations**: 3 structured 4-module career tracks (Full-Stack Software Engineering, Cloud/DevOps/Cybersecurity, AI/Data/Systems Architecture).
+- **Interactive Practice Studio**: Browser-based code playground (Python via Pyodide, SQL via sql.js, HTML/CSS/JS sandboxed preview).
+- **3D Certificates & LinkedIn Integration**: 3D-embossed completion certificates with metallic gold seal, **Sayan Mahata** signature, printable PDF export, and **Add to LinkedIn Profile** button.
+- **UX & Accessibility**: Dark/Light mode, Bengali/English (`EN / BN`) toggle, `/` quick search shortcut, Pomodoro study timer, Daily Coding Challenge, Onboarding tour, Mobile bottom navigation, and PWA offline support.
+- **Global & AI SEO**: `schema.json` (Knowledge Graph + Course Rich Snippets), `llms.txt`, `humans.txt`, `opensearch.xml`, `sitemap.xml`, `hreflang`, `rel="me"`, and Dublin Core meta tags.
+- **Security**: Strict CSP, HSTS Preload, `X-Frame-Options: DENY`, `COOP`, `CORP`, `Permissions-Policy`, and `.well-known/security.txt`.
 
 ---
 
-## How This University Works
+## Founder & Official Links
+- **Founder**: Sayan Mahata (*Sayan The Researcher*)
+- **Organization**: [Sayanox Private Limited](https://sayanox-enterprises-private-limited.vercel.app/)
+- **Portfolio**: https://sayan9168.github.io/
+- **GitHub**: https://github.com/sayan9168
+- **Sayanox Language**: https://github.com/sayan9168/sayanox
+- **LinkedIn**: https://www.linkedin.com/in/sayan-mahata-a8b321391
+- **X (Twitter)**: https://x.com/notfound_sayan
+- **ORCID**: https://orcid.org/0009-0002-3491-6570
+- **Contact**: sayanox.official@gmail.com
 
-The following is a proposed structure for future topics (not all directories exist yet):
+---
 
-```
-Topic/
-├── README.md          # Why this topic matters + learning outcomes
-├── notes/             # Clear, dense explanations
-├── exercises/         # Progressive practice problems
-├── projects/          # Small to medium real projects
-└── resources.md       # Curated high-signal resources
+## Running Tests
+```bash
+node tests/smoke.cjs
+node tests/curriculum.cjs
+node tests/study.cjs
+node tests/advanced.cjs
+node tests/learning-paths.cjs
 ```
 
-Principles:
-
-- **Depth over breadth** — better to deeply understand fewer things
-- **Practice > passive reading**
-- **Build → Break → Fix** cycle
-- **Write things down** (notes, decisions, post-mortems)
-- Zero fluff
-
----
-
-## Getting Started
-
-1. Start with [`tracks/00-foundations`](tracks/00-foundations)
-2. Set up your learning environment (see Foundations)
-3. Follow the recommended order — do not skip fundamentals
-4. Treat every exercise and project seriously
-
----
-
-## Repository Structure
-
-Tracks 02, 03, 04 and 06 are not present yet; they are proposed rather
-than existing course material. The `scripts/` directory contains a URL
-maintenance utility, not course materials.
-
-```
-sayanox-university/
-├── README.md
-├── curriculum.md              # Planned roadmap & recommended path
-├── tracks/
-│   ├── 00-foundations/
-│   ├── 01-programming/
-│   └── 05-artificial-intelligence/
-├── scripts/                   # Optional site URL maintenance utility
-├── templates/                 # Lesson / exercise / project templates
-└── LICENSE
-```
-
----
-
-## Philosophy
-
-> "The goal is not to collect certificates.  
-> The goal is to become the kind of engineer who can walk into any complex system and make it better."
-
-We value:
-- Clarity of thought
-- Strong mental models
-- Ownership
-- Craftsmanship
-
----
-
-## License
-
-[MIT](LICENSE) © Sayanox Private Limited
-
----
-
-**Welcome to Sayanox University.**  
-Study hard. Build real things. Level up.
-
-## Website
-
-The English-language learning site is a lightweight static website. It includes
-56 introductory lessons in ten subjects, browser-local progress, and printable
-self-reported completion certificates. Certificates are not independently
-verified credentials. No account or backend is required; progress is tied to
-one browser and may be lost if its site data is cleared.
-
-To run locally, start `python3 -m http.server 4173` in the repository root and
-open `http://localhost:4173`. Run the smoke tests with `node tests/smoke.cjs`.
-The site needs no build step and can be deployed as static files on Cloudflare
-Workers static assets or Vercel. `_headers` configures Cloudflare static asset
-responses; `vercel.json` configures Vercel. Cloudflare does **not** apply
-`_headers` to responses generated by Worker code: if the Worker handles the
-request itself, add equivalent headers there or serve files through its static
-assets binding. The runner worker has a separate CSP allowing eval for local
-JavaScript execution. The sandboxed preview has its own isolated CSP allowing
-a hash-pinned bootstrap and blob scripts only inside an opaque-origin iframe.
-The bootstrap is inline to avoid a separate script fetch in the opaque sandbox; if edited,
-update its SHA-256 CSP hash in the preview meta tag and all preview rules in
-`_headers` and `vercel.json` (both hosts can serve extensionless HTML URLs).
-Its CSP restricts resource loads and form submission; sandboxed code can still navigate its own frame.
-Do not use the practice tools to run untrusted code from other users.
-
-After merging, redeploy the latest `main` via the connected host's Git integration
-or its normal static-assets deployment process. On Cloudflare confirm the new
-version is deployed to the workers.dev site (a merge alone does not guarantee a
-redeploy). Check `/` and `/runner-worker.js` with `curl -sI https://YOUR-SITE/`
-and `curl -sI https://YOUR-SITE/runner-worker.js`; compare all six security
-headers and ensure the worker has its own CSP, not two combined policies. Also
-open the site, run Python, SQL, JavaScript and HTML preview examples, print a
-certificate, and test the ID format page. Check Vercel headers the same way if
-it is deployed there. HTTP headers can only be confirmed on the deployed host.
-
-For a custom domain, edit the HTTPS URL in `site-url.txt` and run
-`node scripts/update-site-url.cjs`, then commit the generated canonical and
-Open Graph URLs, social card URLs, sitemap and robots file across the public
-pages. `manifest.webmanifest` uses relative URLs, so it follows the host without
-a domain edit. The generator is a maintenance tool, not a site build step;
-automated tests check the URLs stay in sync.
-
-### Search and social sharing
-
-The homepage includes the Google Search Console verification tag provided by
-the site owner. Once the latest site is deployed, use the HTML tag method in
-Search Console for the correct URL-prefix property and submit `/sitemap.xml`
-there. Adding the tag alone does not complete verification or guarantee search
-indexing or ranking. Public pages have unique titles, descriptions, canonical
-URLs and social cards. The static course-reading page includes Course microdata;
-search engines decide whether and how to use it. Certificates remain free,
-self-reported keepsakes and are not independently verified or accredited.
-
-### Course classroom and practice
-
-Open a course for its full-screen overview, background, lesson list, practice
-studio, progress and certificate. Python and SQL use self-hosted browser runtimes
-(Pyodide and sql.js); JavaScript runs in a disposable web worker. A service
-worker caches the site and runtimes after an initial successful online visit,
-subject to browser support and storage limits.
-HTML/CSS and DOM examples use a sandboxed preview. DOM examples support inline
-script elements; external scripts, inline event handlers and form submissions
-are blocked. In some browsers the sandboxed preview cannot load while offline
-even after caching; reconnect if the preview stays blank. The JavaScript page
-interaction example updates text rather than using a blocked modal alert. If an
-old saved draft still uses an alert, use Reset in the practice editor to restore
-the current example (this replaces that draft). Worker runs time out after 45 seconds. Rust, C and Go require an external compiler; Git and AI use a
-scratchpad and linked resources. The studio explains these limitations and
-does not pretend to execute unsupported languages. Content is introductory,
-not a complete professional curriculum, and completion is self-reported.
-
-Each course includes an optional eight-question knowledge check with feedback,
-a best score, a focus mode, lesson bookmarks, and private per-lesson notes and
-editor drafts. The course dashboard resumes the most recently opened course.
-These features use browser-local storage, not accounts or cloud sync; clearing
-site data or using another device will remove or hide the saved information.
-Resetting a course clears its completion and quiz score but keeps notes, drafts
-and bookmarks. Knowledge checks are formative and do not verify certificate
-eligibility. Run code with Ctrl+Enter (or Command+Enter on a Mac).
-
-Each course now has a self-guided project brief with milestones, a self-review
-rubric and an optional stretch goal. Project checklist progress is stored
-locally and is not automatically graded or submitted. The course catalog also
-has versioned JSON export and import controls for Sayanox learning data. The
-backup contains notes and code in **plain text**; keep it private. Import
-validates the file and replaces this site's existing learning data only after
-confirmation. Backups are not cloud sync and certificates are not verified.
-
-### Offline use and accessibility
-
-Open the site online once over HTTPS (or localhost) and wait for the service
-worker to finish caching before going offline. Browser storage can be denied or
-evicted, so offline availability is not guaranteed. External documentation and
-playgrounds still require internet access. Pyodide 0.27.7 and sql.js 1.10.3
-are vendored under `vendor/` with their own license files; the site has no build
-step. Bump the cache version in `sw.js` when changing cached assets.
-
-The classroom offers keyboard navigation, native modal focus containment, a
-reduced-motion mode, focus indicators, and responsive layouts. Use Ctrl/⌘+Enter
-to run runnable code. The practice editor offers text-size and line-wrapping
-preferences saved locally and included in backups. Tab remains available for
-keyboard navigation. The Python and JavaScript example code challenges use
-public, local checks only, not secure evaluation. The suggested learning path
-is available at `roadmap/`.
-
-### Learning tools and future platform
-
-Use **Search all lessons** to find published lesson text, examples, practice
-prompts and supporting summaries and guide steps for Python, JavaScript, HTML/CSS and SQL. Personal notes are not indexed. Lessons show an approximate time and
-beginner label, a reading progress indicator, an example copy button, and a
-Markdown download containing the lesson and your personal notes. Downloads are
-plain text; keep them private. Completion is confirmed and remains self-reported.
-Python and JavaScript challenges provide public hints and example solutions after
-an attempt in the current page session; they are not hidden tests or secure assessments. The roadmap page
-suggests web, backend, systems and AI paths using existing introductory courses.
-
-The original five Python lessons and original three lessons each in JavaScript,
-HTML/CSS and SQL include English guided steps, a tip, an optional one-question
-practice check and short English, Bengali and Hindi summaries. Each of the 20
-appended chapters has an English walkthrough, expected result, common mistake,
-optional self-check with an answer, and a short Bengali supporting summary.
-These are not full translations or professionally reviewed. The appended chapters
-do not yet have Hindi summaries or interactive multiple-choice checks. Use the
-summary language selector in one of the original guided lessons; the rest of the lesson
-and interface remain in English. The preference is stored locally when possible
-and included in learning-data backups. All existing chapters now include additional
-explanations, and each of the ten courses has two new chapters with examples and
-practice exercises. Existing lesson indices, progress, notes, drafts and local
-certificate records remain intact. Newly added lessons must also be completed
-to unlock certificate creation; course-level completion and derived achievements
-can change as the curriculum grows. Previously generated records are not reissued.
-The static `courses.html` reading page
-provides the steps, Bengali/Hindi summaries and check answers without JavaScript.
-These are introductory supporting summaries, not complete translated courses or
-professionally reviewed translations. After editing `curriculum-expansion.js` or `lesson-extras.js`, run
-`node scripts/update-expanded-lessons.cjs`, then
-`node scripts/update-lesson-reading.cjs` and `node tests/smoke.cjs`; the latter
-checks that the static reading page is in sync. Run `node tests/curriculum.cjs`
-when changing the additional chapters or runnable examples.
-
-The planned move toward an optional Cloudflare backend and the larger feature
-list are described in [`docs/platform-roadmap.md`](docs/platform-roadmap.md).
-Those features, including accounts, cloud sync and platform-issued certificate
-lookup, are not implemented on the live site. The current site remains static
-and guest-only. An isolated [local Cloudflare/D1 experiment](prototype/cloudflare/README.md)
-exercises a possible sync and issuance API but is not production-ready, not
-connected to the website and not a public verification service.
-
-### Local records and privacy
-
-The learning dashboard includes a weekly completion-event goal and a local
-Monday–Sunday activity view. XP is calculated from currently completed lessons
-(10 XP each), levels advance every 100 XP, and achievements are calculated from
-current lesson completion and quiz scores. Resetting course progress can remove
-XP and achievements; the weekly activity history counts completion events,
-including a lesson completed again after a reset. Existing historical study data
-is reused, not reconstructed from old completion dates. Goals and activity are
-stored on this device when possible and are included in learning-data backups.
-They are editable, self-reported learning aids, not verified achievements.
-Run `node tests/study.cjs` as well as the smoke tests when changing these tools.
-
-Certificate IDs are generated with secure random bytes. `verify/` checks only
-the ID format; it cannot tell whether an ID was issued. Anyone can create or
-edit certificates and local records. This is **not independent verification**,
-identity proof, or accreditation. Study streaks, daily goals
-and estimated visible-tab course time are also stored locally. The estimate
-may include idle time. No data is synced to a server. Backups are unencrypted.
-
-## Intermediate learning paths
-
-The English `advanced/` page contains 56 example-led lessons across
-seven paths: advanced Python, Python backend, C, Rust, JavaScript/React, DevOps
-and practical AI. Examples may require local compilers, frameworks, network
-access or separately installed tools.
-Each path lists learning outcomes and includes a guided project and an optional, locally scored three-question
-practice quiz with public answers. Selected Python examples can run in a
-disposable browser worker; most examples still require external tools. These are
-introductory guides to intermediate topics, not a complete professional
-curriculum. Lesson and project completion are self-reported and stored in browser
-local storage; quiz scores and progress are included in learning-data backups.
-The intermediate page can resume the last opened lesson, show lesson and project
-progress and the latest practice quiz score, provide per-question feedback, and
-store an optional project link locally. Project links and resume position are
-included in the unencrypted learning-data backup. A saved link is not published
-or verified. Importing an older backup that omits intermediate keys preserves
-that data.
-Certificates for these paths and public issuance verification are not yet implemented.
-The desired guest issuance model cannot independently verify identity or actual
-completion. A live issuance service requires durable storage, abuse controls,
-public-record consent, operational and security review, and deployment access.
-Edit `advanced/content.json` or `advanced/enrichment.json`, then run
-`node scripts/update-advanced.cjs` and `node tests/advanced.cjs`. Append lessons rather than reordering them: browser
-progress currently uses course IDs and lesson indices.
-
-A representative comparison with major learning platforms, the gaps and the
-prioritised improvements are documented in [`docs/learning-platform-review.md`](docs/learning-platform-review.md).
-
-### Learning routes and independent projects
-
-The home page links to beginner courses, seven intermediate topic paths, and
-`learning-paths/`, a no-JavaScript project guide. Three original briefs connect
-backend, web and data/operations study to concrete acceptance checks. These
-projects are independent practice: the site does not host, submit or grade them.
-The guide is not a complete advanced curriculum. See
-`docs/learning-platform-review.md` for the Cisco/IBM comparison and limitations.
+## Deployment (Cloudflare Pages / Vercel)
+- **Framework preset**: `None`
+- **Build command**: *(empty)*
+- **Build output directory**: `.`
