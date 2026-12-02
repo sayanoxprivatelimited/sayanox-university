@@ -533,3 +533,11 @@ html[data-theme=dark] .faq-item p { color: #c2d8c4; }
 @media (max-width: 768px) {
   .faq-grid { grid-template-columns: 1fr; }
 }
+
+/* === Distinct Section Separation === */
+.section + .section {
+  border-top: 1px solid var(--line);
+}
+html[data-theme=dark] .section + .section {
+  border-top-color: #2c4439;
+}
