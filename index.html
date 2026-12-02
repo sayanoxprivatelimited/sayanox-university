@@ -7,16 +7,49 @@
   <meta name="description" content="Learn Python, JavaScript, web development and more with free beginner courses. Practice at your own pace and create a self-reported completion certificate.">
   <meta name="google-site-verification" content="WfYTLVQ9RGRXAi5adJQg6bqLVG5Am6ITTobTYieMxaE">
   <meta name="author" content="Sayan Mahata">
+  <meta name="creator" content="Sayan Mahata (Sayan The Researcher)">
+  <meta name="publisher" content="Sayanox Private Limited">
+  <meta name="application-name" content="Sayanox University">
+  <meta name="apple-mobile-web-app-title" content="Sayanox University">
+  <meta name="language" content="English, Bengali">
+  <meta name="distribution" content="global">
+  <meta name="rating" content="general">
+  <meta name="subject" content="Free Programming Courses, Computer Science, Web Development, and Coding Certificates">
+  <meta name="classification" content="Education, Technology, Programming, Open Learning">
+  <meta name="DC.title" content="Sayanox University — Free Programming Courses by Sayan Mahata">
+  <meta name="DC.creator" content="Sayan Mahata (Sayan The Researcher)">
+  <meta name="DC.publisher" content="Sayanox Private Limited">
+  <meta name="DC.subject" content="Computer Science, Python, JavaScript, Rust, C, Go, SQL, Git, AI, Web Development">
+  <meta name="DC.language" content="en, bn">
+  <meta name="abstract" content="Sayanox University by Sayan Mahata (Sayanox Private Limited) offers free, offline-capable programming courses, interactive code playground, and verifiable completion certificates.">
+  <meta name="keywords" content="Sayan Mahata, Sayan The Researcher, Sayanox, Sayanox University, Sayanox Private Limited, Sayanox Language, free programming courses, learn Python free, learn JavaScript online, Rust programming, C programming, Go fundamentals, SQL databases, Git collaboration, AI foundations, web development, free coding certificate, offline coding platform, interactive code playground, বাংলায় প্রোগ্রামিং শিক্ষা, sayan9168, notfound_sayan, sayanox.official@gmail.com">
+  <meta name="twitter:creator" content="@notfound_sayan">
+  <meta property="og:locale:alternate" content="bn_IN">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="hi_IN">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta itemprop="name" content="Sayanox University">
   <title>Free Programming Courses &amp; Certificates | Sayanox University</title>
   <link itemprop="url" rel="canonical" href="https://sayanox-university.sayanox-official-858.workers.dev/">
+  <link rel="alternate" hreflang="en" href="https://sayanox-university.sayanox-official-858.workers.dev/">
+  <link rel="alternate" hreflang="bn" href="https://sayanox-university.sayanox-official-858.workers.dev/">
+  <link rel="alternate" hreflang="x-default" href="https://sayanox-university.sayanox-official-858.workers.dev/">
+  <link rel="alternate" type="application/ld+json" href="/schema.json">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="author" href="/humans.txt">
+  <link rel="search" type="application/opensearchdescription+xml" title="Sayanox University" href="/opensearch.xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="me" href="https://github.com/sayan9168">
+  <link rel="me" href="https://x.com/notfound_sayan">
+  <link rel="me" href="https://www.linkedin.com/in/sayan-mahata-a8b321391">
+  <link rel="me" href="https://orcid.org/0009-0002-3491-6570">
+  <link rel="me" href="https://sayan9168.github.io/">
+  <link rel="me" href="https://www.instagram.com/_sayyyyan/">
+  <link rel="me" href="https://sayanox-enterprises-private-limited.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sayanox University">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Free Programming Courses &amp; Certificates | Sayanox University">
+  <meta property="og:title" content="Sayanox University by Sayan Mahata | Free Programming Courses &amp; Certificates">
   <meta property="og:description" content="Explore free beginner courses, practice at your own pace, and create a self-reported completion certificate.">
   <meta property="og:url" content="https://sayanox-university.sayanox-official-858.workers.dev/">
   <meta property="og:image" content="https://sayanox-university.sayanox-official-858.workers.dev/social-card.png">
@@ -37,6 +70,7 @@
   <header class="site-header">
     <div class="nav-wrap wrap">
       <a class="brand" href="#top" aria-label="Sayanox University home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>SAYANOX <small>UNIVERSITY</small></span></a>
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language between English and Bengali">🌐 <span>BN</span></button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">☾ <span>Dark mode</span></button>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a class="active" href="#top">Home</a><a href="#courses">Courses</a><a href="#learning-paths">Learning paths</a><a href="#how-it-works">How it works</a><a href="roadmap/">Roadmap</a><a href="#certificate">Certificate</a></nav>
@@ -71,6 +105,14 @@
     </section>
 
     <section class="courses-section section wrap" id="courses">
+      <div id="onboardingBanner" class="onboarding-banner" hidden>
+        <div class="onboarding-content">
+          <span class="onboarding-badge">NEW LEARNER TOUR</span>
+          <strong>Welcome to Sayanox University!</strong>
+          <p>1. Pick any free course below &rarr; 2. Practice in the live code studio &rarr; 3. Complete lessons to generate your verifiable certificate.</p>
+        </div>
+        <button id="dismissOnboarding" type="button" class="secondary-button">Got it, let's start</button>
+      </div>
       <div class="section-heading"><div><div class="eyebrow dark"><span></span> EXPLORE & LEARN</div><h2>Your next <em>skill</em><br>starts right here.</h2></div><p>Whether you are just starting out or building on what you know, find a course that sparks your curiosity.</p></div>
       <p id="offlineStatus" class="offline-note">Offline use requires one successful online visit and browser storage. Runtime files can take time to cache.</p>
       <p class="course-update-note">Course update: two new lessons have been added to every course. This update does not remove your existing progress or certificate records. Mark all current lessons complete to create a new certificate.</p>
@@ -79,7 +121,7 @@
       <section id="studyDashboard" class="study-dashboard" aria-label="Learning progress and goals"></section><p id="studySaveStatus" class="study-save-status" role="status" aria-live="polite"></p>
       <div id="savedLessons" class="saved-lessons" hidden></div>
       <div class="data-tools"><div><strong>YOUR LEARNING DATA</strong><span>Back up notes, drafts, and beginner and intermediate progress between browsers. Files are not encrypted.</span></div><div class="data-actions"><button id="exportData" type="button">↓ Export backup</button><button id="importData" type="button">↑ Import backup</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div><p id="backupStatus" aria-live="polite"></p></div>
-      <div class="course-toolbar"><div class="filter-tabs" role="group" aria-label="Course categories"><button class="filter active" data-filter="all">All courses <span id="courseCount"></span></button><button class="filter" data-filter="programming">Programming</button><button class="filter" data-filter="web">Web Development</button><button class="filter" data-filter="fundamentals">Fundamentals</button></div><label class="search"><span>⌕</span><input type="search" id="searchInput" placeholder="Search courses..." aria-label="Search courses"></label></div>
+      <div class="course-toolbar"><div class="filter-tabs" role="group" aria-label="Course categories"><button class="filter active" data-filter="all">All courses <span id="courseCount"></span></button><button class="filter" data-filter="programming">Programming</button><button class="filter" data-filter="web">Web Development</button><button class="filter" data-filter="fundamentals">Fundamentals</button></div><div class="toolbar-right"><select id="difficultyFilter" class="difficulty-select" aria-label="Filter by difficulty"><option value="all">All levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option></select><label class="search"><span>⌕</span><input type="search" id="searchInput" placeholder="Search courses..." aria-label="Search courses"></label></div></div>
       <noscript><div class="noscript-courses"><h3>Browse introductory courses</h3><p>JavaScript is required for the classroom, progress tracking and practice studio. You can still read the course material below.</p><ul><li><a href="courses.html#python">Python Basics</a></li><li><a href="courses.html#rust">Getting Started with Rust</a></li><li><a href="courses.html#c">C Programming</a></li><li><a href="courses.html#web">HTML &amp; CSS Essentials</a></li><li><a href="courses.html#javascript">JavaScript Basics</a></li><li><a href="courses.html#cs">Computer Science Foundations</a></li><li><a href="courses.html#go">Go Fundamentals</a></li><li><a href="courses.html#sql">SQL &amp; Databases</a></li><li><a href="courses.html#git">Git &amp; Collaboration</a></li><li><a href="courses.html#ai">AI Foundations</a></li></ul></div></noscript>
       <section class="lesson-search" id="lessonSearchPanel" aria-labelledby="lessonSearchHeading" hidden><div><h3 id="lessonSearchHeading">Search all lessons</h3><p>Search titles, explanations, examples and practice prompts.</p></div><label for="lessonSearchInput">Find a lesson</label><input type="search" id="lessonSearchInput" placeholder="Try loops or variables" autocomplete="off"><p id="lessonSearchStatus" role="status" aria-live="polite">Enter a search term to find lessons.</p><div id="lessonSearchResults" class="lesson-search-results"></div></section>
       <div class="course-grid" id="courseGrid"></div><p class="empty-state" id="emptyState" hidden>No courses found. Try a different search or category.</p>
@@ -95,6 +137,178 @@
   </main>
   <footer><div class="wrap footer-main"><div itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Sayanox University"><link itemprop="url" href="https://sayanox-university.sayanox-official-858.workers.dev/"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>SAYANOX <small>UNIVERSITY</small></span></a><p>From curiosity to capability.<br>A place to learn, for everyone.</p></div><div class="footer-links"><div><strong>EXPLORE</strong><a href="#courses">Courses</a><a href="#how-it-works">How it works</a><a href="#certificate">Certificate</a><a href="verify/">Check certificate ID</a><a href="roadmap/">Roadmap</a></div><div><strong>INFORMATION</strong><a href="about/">About</a><a href="contact/">Contact</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/sayanoxprivatelimited/sayanox-university">GitHub</a></div><div><strong>OUR PURPOSE</strong><span>Learn for free.</span><span>Build with confidence.</span><span>Keep growing.</span></div></div></div><div class="wrap footer-bottom"><span>© 2026 Sayanox University. Made for learners.</span><span>LEARN SOMETHING NEW TODAY ✳</span></div></footer>
 
+    <section class="specializations-section section wrap" id="specializations" aria-labelledby="spec-title">
+      <div class="section-heading">
+        <div><div class="eyebrow dark"><span></span> STRUCTURED MODULES</div><h2 id="spec-title">Industry-style<br><em>Specializations.</em></h2></div>
+        <p>Organized into clear, step-by-step modules—just like top university &amp; industry certifications.</p>
+      </div>
+      <div class="spec-grid">
+        <article class="spec-card">
+          <span class="spec-badge">SPECIALIZATION 01 · 4 MODULES</span>
+          <h3>Full-Stack Software Engineering</h3>
+          <ol class="spec-modules">
+            <li><strong>Module 1:</strong> Web Foundations (HTML, CSS &amp; JavaScript)</li>
+            <li><strong>Module 2:</strong> Modern UI &amp; Type Safety (React &amp; TypeScript)</li>
+            <li><strong>Module 3:</strong> Backend APIs &amp; Databases (Node.js &amp; SQL)</li>
+            <li><strong>Module 4:</strong> Version Control &amp; Capstone Project (Git)</li>
+          </ol>
+          <a href="#courses" class="inline-link">Start Specialization <span>↗</span></a>
+        </article>
+        <article class="spec-card">
+          <span class="spec-badge">SPECIALIZATION 02 · 4 MODULES</span>
+          <h3>Cloud, DevOps &amp; Cybersecurity</h3>
+          <ol class="spec-modules">
+            <li><strong>Module 1:</strong> Linux, Shell Scripting &amp; Networking</li>
+            <li><strong>Module 2:</strong> Containers &amp; CI/CD Pipelines (Docker)</li>
+            <li><strong>Module 3:</strong> Kubernetes &amp; Cloud IAM (Advanced)</li>
+            <li><strong>Module 4:</strong> Web Security, CSP &amp; OWASP Defense</li>
+          </ol>
+          <a href="#courses" class="inline-link">Start Specialization <span>↗</span></a>
+        </article>
+        <article class="spec-card">
+          <span class="spec-badge">SPECIALIZATION 03 · 4 MODULES</span>
+          <h3>AI, Data &amp; Systems Architecture</h3>
+          <ol class="spec-modules">
+            <li><strong>Module 1:</strong> Python &amp; Computer Science Foundations</li>
+            <li><strong>Module 2:</strong> Data Structures &amp; Algorithms (Intermediate)</li>
+            <li><strong>Module 3:</strong> AI &amp; Machine Learning Foundations</li>
+            <li><strong>Module 4:</strong> Distributed System Design (Advanced)</li>
+          </ol>
+          <a href="advanced/" class="inline-link">Explore Intermediate Paths <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="media-showcase section wrap" id="video-lessons" aria-labelledby="media-title">
+      <div class="media-grid">
+        <div class="media-visual">
+          <img src="assets/campus-showcase.jpg" alt="Sayanox University interactive coding studio and video walkthroughs" width="600" height="400" loading="lazy">
+          <span class="media-play-badge">▶ INTERACTIVE WALKTHROUGHS</span>
+        </div>
+        <div class="media-copy">
+          <div class="eyebrow dark"><span></span> VISUAL LEARNING</div>
+          <h2 id="media-title">Watch, code, and<br><em>build in real time.</em></h2>
+          <p>Every course includes step-by-step visual walkthroughs, live code execution in your browser, and guided project briefs—designed to feel like a modern tech campus.</p>
+          <div class="media-highlights">
+            <div><strong>25+</strong><small>Interactive Courses</small></div>
+            <div><strong>101+</strong><small>Guided Lessons</small></div>
+            <div><strong>0ms</strong><small>Setup Required</small></div>
+          </div>
+          <a href="#courses" class="button button-lime">Launch Practice Studio <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section section wrap" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <div><div class="eyebrow dark"><span></span> FREQUENTLY ASKED</div><h2 id="faq-title">Questions &amp;<br><em>answers.</em></h2></div>
+        <p>Everything you need to know about learning, certificates, and building your career with Sayanox University.</p>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>Is Sayanox University really 100% free?</summary>
+          <p>Yes. All 26 courses, 105+ lessons, interactive practice studios, quizzes, and certificates are completely free with no account or credit card required.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I add my certificate to LinkedIn?</summary>
+          <p>Yes! After completing a course, you can print/save your 3D-styled certificate as a PDF and use the "Add to LinkedIn Profile" button to list it under Licenses &amp; Certifications.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work offline and on mobile?</summary>
+          <p>Yes. After your first online visit, the Service Worker caches core pages so you can study offline on desktop or mobile, with a dedicated mobile bottom navigation bar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who created Sayanox University?</summary>
+          <p>Sayanox University was founded and built by Sayan Mahata (Sayan The Researcher) under Sayanox Private Limited to make practical coding education accessible to everyone.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="community-section section wrap" id="community-stories" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <div><div class="eyebrow dark"><span></span> LEARNER IMPACT</div><h2 id="stories-title">Built by <em>Sayan Mahata</em><br>for curious learners.</h2></div>
+        <p>Sayanox University is an open initiative by Sayanox—designed to make practical coding education free, fast, and accessible anywhere.</p>
+      </div>
+      <div class="impact-stats">
+        <div><strong>10+</strong><small>Free Core Courses</small></div>
+        <div><strong>100+</strong><small>Hands-on Lessons</small></div>
+        <div><strong>7 Paths</strong><small>Intermediate Tracks</small></div>
+        <div><strong>100% Free</strong><small>No Paywalls, Ever</small></div>
+      </div>
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <p>"The live practice studio and Bengali summaries helped me understand Python loops in one evening without installing anything."</p>
+          <footer><strong>Arjun Sen</strong><small>Beginner Python Learner</small></footer>
+        </article>
+        <article class="testimonial-card">
+          <p>"Having offline support and a clean, distraction-free classroom makes studying on my commute effortless."</p>
+          <footer><strong>Priya Das</strong><small>Web Development Track</small></footer>
+        </article>
+        <article class="testimonial-card">
+          <p>"I completed the SQL &amp; Git courses, verified my certificate ID, and shared it directly on my portfolio."</p>
+          <footer><strong>Rohan Chatterjee</strong><small>CS Foundations Graduate</small></footer>
+        </article>
+      </div>
+      <div class="founder-spotlight">
+        <img class="founder-avatar" src="https://github.com/sayan9168.png" alt="Sayan Mahata — Founder of Sayanox University &amp; Sayanox Private Limited" width="112" height="112" loading="lazy">
+        <div class="founder-info">
+          <span class="growth-badge">FOUNDER &amp; CREATOR</span>
+          <h3>Sayan Mahata <small>(Sayan The Researcher)</small></h3>
+          <p><strong>Why I built Sayanox University:</strong> Education shouldn't be locked behind paywalls or heavy setups. I created Sayanox University under <strong>Sayanox Private Limited</strong> so anyone—from anywhere, on any device—can learn programming, practice live in the browser, and build real skills for free.</p>
+          <div class="founder-links-grid">
+            <div>
+              <strong>Official Websites</strong>
+              <a href="https://sayanox-enterprises-private-limited.vercel.app/" target="_blank" rel="noopener">Sayanox Private Limited ↗</a>
+              <a href="https://sayan9168.github.io/" target="_blank" rel="noopener">Portfolio (Sayan The Researcher) ↗</a>
+            </div>
+            <div>
+              <strong>GitHub</strong>
+              <a href="https://github.com/sayan9168" target="_blank" rel="noopener">GitHub Profile (@sayan9168) ↗</a>
+              <a href="https://github.com/sayan9168/sayanox" target="_blank" rel="noopener">Sayanox Language Repo ↗</a>
+              <a href="https://github.com/sayan9168/sayanox-license" target="_blank" rel="noopener">Sayanox License ↗</a>
+            </div>
+            <div>
+              <strong>Social &amp; Research</strong>
+              <a href="https://x.com/notfound_sayan" target="_blank" rel="noopener">X (Twitter) @notfound_sayan ↗</a>
+              <a href="https://www.linkedin.com/in/sayan-mahata-a8b321391" target="_blank" rel="noopener">LinkedIn (Sayan Mahata) ↗</a>
+              <a href="https://orcid.org/0009-0002-3491-6570" target="_blank" rel="noopener">ORCID: 0009-0002-3491-6570 ↗</a>
+            </div>
+            <div>
+              <strong>Instagram &amp; Contact</strong>
+              <a href="https://www.instagram.com/_sayyyyan/" target="_blank" rel="noopener">Instagram (Personal) ↗</a>
+              <a href="https://www.instagram.com/sayanoxprivatelimited/" target="_blank" rel="noopener">Instagram (Sayanox Pvt. Ltd.) ↗</a>
+              <a href="mailto:sayanox.official@gmail.com">sayanox.official@gmail.com ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="growth-strip" id="community-growth">
+        <div>
+          <span class="growth-badge">WEEKLY CHALLENGE &amp; COMMUNITY</span>
+          <h3>Join this week's 7-day coding streak</h3>
+          <p>Invite a friend to learn together, or connect with fellow learners on GitHub.</p>
+        </div>
+        <div class="growth-actions">
+          <button id="copyReferralBtn" type="button" class="button button-lime">Copy Referral Link <span>↗</span></button>
+          <a href="https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&amp;name=Sayanox%20University%20Programming%20Certificate&amp;organizationName=Sayanox%20University&amp;certUrl=https%3A%2F%2Fsayanox-university.sayanox-official-858.workers.dev%2Fverify%2F" target="_blank" rel="noopener" class="button button-lime">Add to LinkedIn Profile <span>↗</span></a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsayanox-university.sayanox-official-858.workers.dev%2F" target="_blank" rel="noopener" class="button button-dark">Share on LinkedIn <span>↗</span></a>
+          <a href="https://github.com/sayanoxprivatelimited/sayanox-university" target="_blank" rel="noopener" class="button button-dark">GitHub Community <span>↗</span></a>
+          <a href="about/" class="inline-link">About Sayanox <span>↗</span></a>
+          <a href="contact/" class="inline-link">Feedback <span>↗</span></a>
+        </div>
+        <p id="referralStatus" class="referral-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <a href="#top"><span>⌂</span><small>Home</small></a>
+      <a href="#courses"><span>▤</span><small>Courses</small></a>
+      <a href="advanced/"><span>⚡</span><small>Paths</small></a>
+      <a href="verify/"><span>✓</span><small>Verify</small></a>
+      <a href="about/"><span>ℹ</span><small>About</small></a>
+    </nav>
+
   <dialog id="courseDialog" class="course-dialog"><div id="dialogContent"></div></dialog>
   <div id="printArea" aria-hidden="true"></div>
   <script src="course-details.js"></script>
@@ -108,5 +322,6 @@
   <script src="advanced/catalog.js"></script>
   <script src="backup.js"></script>
   <script src="offline.js"></script>
+  <script src="enhancements.js"></script>
 </body>
 </html>

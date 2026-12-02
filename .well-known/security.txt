@@ -1,0 +1,5 @@
+Contact: mailto:sayanox.official@gmail.com
+Canonical: https://sayanox-university.sayanox-official-858.workers.dev/.well-known/security.txt
+Preferred-Languages: en, bn
+Policy: https://sayanox-university.sayanox-official-858.workers.dev/privacy/
+Expires: 2027-12-31T23:59:59.000Z

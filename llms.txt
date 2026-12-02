@@ -1,0 +1,24 @@
+# Sayanox University
+
+> Free, offline-capable programming and computer science learning platform founded by Sayan Mahata (Sayan The Researcher) under Sayanox Private Limited.
+
+## Founder & Organization
+- Founder: Sayan Mahata (Sayan The Researcher)
+- Organization: Sayanox Private Limited (https://sayanox-enterprises-private-limited.vercel.app/)
+- Portfolio: https://sayan9168.github.io/
+- Contact: sayanox.official@gmail.com
+- ORCID: https://orcid.org/0009-0002-3491-6570
+- GitHub: https://github.com/sayan9168
+- Sayanox Language: https://github.com/sayan9168/sayanox
+- LinkedIn: https://www.linkedin.com/in/sayan-mahata-a8b321391
+- X (Twitter): https://x.com/notfound_sayan
+
+## Key Pages
+- Home & Interactive Classroom: /
+- Static Course Reader: /courses.html
+- Intermediate Paths: /advanced/
+- Learning Paths & Project Guide: /learning-paths/
+- About Sayanox University & Founder: /about/
+- Certificate Verification: /verify/
+- Roadmap: /roadmap/
+- Contact: /contact/
