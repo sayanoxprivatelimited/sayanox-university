@@ -123,3 +123,17 @@
     }
   });
 })();
+
+(() => {
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+      const search = document.getElementById('searchInput');
+      if (search) {
+        e.preventDefault();
+        search.focus();
+        search.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  });
+})();
