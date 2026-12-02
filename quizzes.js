@@ -161,3 +161,6 @@ quizzes.graphql = [{ question:'What language defines a GraphQL API?', options:['
 quizzes.malware = [
   { question:'Which type of malware spreads automatically across networks without needing a host file?', options:['Worm','Trojan','Adware'], answer:0, explanation:'A worm self-replicates across networks without attaching to a host file.' }
 ];
+quizzes.quantum = [
+  { question:'Which NIST standard provides quantum-resistant key encapsulation?', options:['ML-KEM (Kyber)','MD5','DES'], answer:0, explanation:'ML-KEM (formerly Kyber) is NIST’s standardized post-quantum key encapsulation mechanism.' }
+];

@@ -21,8 +21,8 @@ vm.runInContext(fs.readFileSync('curriculum-expansion.js','utf8'), context);
 vm.runInContext(fs.readFileSync('app.js','utf8'), context);
 vm.runInContext(fs.readFileSync('advanced/catalog.js','utf8'), context);
 vm.runInContext(fs.readFileSync('backup.js','utf8'), context);
-assert.equal(vm.runInContext('courses.length',context),26);
-assert.equal(vm.runInContext('courses.reduce((sum, course) => sum + course.lessons.length, 0)',context),105);
+assert.equal(vm.runInContext('courses.length',context),27);
+assert.equal(vm.runInContext('courses.reduce((sum, course) => sum + course.lessons.length, 0)',context),109);
 assert.equal(vm.runInContext('courses.filter(c => lessonDepth[c.id]).every(c => c.lessons.length === lessonDepth[c.id].length + extraLessons[c.id].length && c.lessons.every(l => l.details && l.details.length >= 2))',context),true);
 assert.equal(vm.runInContext('courses.filter(c => lessonDepth[c.id]).every(c => c.lessons.slice(-2).every(l => l.guide && l.guide.steps.length >= 3))',context),true);
 assert(vm.runInContext("searchLessons('ডিকশনারিতে').some(r => r.lesson.title === 'Dictionaries and safe lookups')",context));
@@ -30,7 +30,7 @@ assert(vm.runInContext("lessonMarkdown(courses[0], courses[0].lessons[5], '').in
 
 
 assert.equal(el('courseCount').textContent, String(vm.runInContext('courses.length',context)).padStart(2, '0'));
-assert.equal((el('courseGrid').innerHTML.match(/class="course-card"/g)||[]).length,26);
+assert.equal((el('courseGrid').innerHTML.match(/class="course-card"/g)||[]).length,27);
 assert.equal(vm.runInContext('courses.filter(c => courseProjects[c.id]).every(c => courseProjects[c.id].tasks.length >= 4)',context),true);
 assert.equal(vm.runInContext('courses.filter(c => quizzes[c.id]).every(c => quizzes[c.id].length >= 1 && quizFor(c).every(q => q.answer >= 0 && q.answer < q.options.length))',context),true);
 assert.equal(vm.runInContext('courses.every(c => c.lessons.length >= 3 && c.lessons.every(l => l.title && l.text && l.code && l.practice))',context),true);
