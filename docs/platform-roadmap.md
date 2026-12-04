@@ -46,6 +46,20 @@ placeholder buttons or promises of accreditation.
   Other
   inclusive media remain planned.
 
+## Trust and performance — current increment
+
+- Homepage counters are generated from the real curriculum (27 courses, 109
+  lessons) so they cannot drift. The former "video lessons" section now describes
+  the written step-by-step walkthroughs that actually exist; no videos are
+  implied. The daily coding challenge rotates through a public question bank, one
+  question per UTC day, instead of showing a single fixed question.
+- Every course now has an 8-question knowledge check (216 questions total) with
+  explanations; a regression where newer courses rendered "undefined" question
+  text is fixed and covered by tests.
+- Service worker precache no longer includes the ~13 MB Pyodide/sql.js runtimes.
+  They download on first use and are cached then for offline practice, so a first
+  visit stays light on mobile data.
+
 ## Motivation and UI — local-first increment
 
 - The dashboard now offers a weekly completion-event goal, Monday–Sunday activity,
@@ -80,8 +94,10 @@ placeholder buttons or promises of accreditation.
    cannot protect hidden tests or prevent determined cheating; trusted assessment
    would need isolated server-side execution with strict resource limits.
 3. **Assessment and certificates:** optional final assessments, explainable
-   scoring and accessibility accommodations. Today certificates are local,
-   self-reported and not independently verified. A future issuance service may
+   scoring and accessibility accommodations. Today certificate creation requires
+   every lesson complete plus at least 70% on the local 8-question knowledge
+   check; this is still self-reported practice, not a proctored or independently
+   verified exam, and certificates remain local and not independently verified. A future issuance service may
    let a public page check that an ID was issued by this platform, but that alone
    is not identity verification, proctoring or accreditation. The requested guest
    model, per-course and all-path awards, LinkedIn and X sharing are not yet

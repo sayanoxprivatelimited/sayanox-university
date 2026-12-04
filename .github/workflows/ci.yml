@@ -11,6 +11,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/smoke.cjs
+      - run: node tests/daily.cjs
       - run: node tests/study.cjs
       - run: node tests/curriculum.cjs
       - run: node tests/learning-paths.cjs
