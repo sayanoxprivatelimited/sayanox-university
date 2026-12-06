@@ -18,6 +18,7 @@ vm.runInContext(fs.readFileSync('projects.js','utf8'), context);
 vm.runInContext(fs.readFileSync('challenges.js','utf8'), context);
 vm.runInContext(fs.readFileSync('lesson-extras.js','utf8'), context);
 vm.runInContext(fs.readFileSync('curriculum-expansion.js','utf8'), context);
+vm.runInContext(fs.readFileSync('lesson-material.js','utf8'), context);
 vm.runInContext(fs.readFileSync('app.js','utf8'), context);
 vm.runInContext(fs.readFileSync('advanced/catalog.js','utf8'), context);
 vm.runInContext(fs.readFileSync('backup.js','utf8'), context);
@@ -136,7 +137,7 @@ assert(vm.runInContext("searchLessons('indentation python').some(r => r.course.i
 assert.equal(vm.runInContext("searchLessons('not-a-real-lesson').length",context), 0);
 assert(vm.runInContext("searchLessons('PRINT(\"HELLO, WORLD!\")').some(r => r.course.id === 'python')",context));
 assert.equal(vm.runInContext("searchLessons('uniqueprivatenote').length",context),0);
-assert.equal(vm.runInContext("lessonMinutes(courses[0].lessons[0]) >= 3",context), true);
+assert.equal(vm.runInContext("lessonMinutes(courses[0].id, 0) >= 4",context), true);
 assert(vm.runInContext("lessonMarkdown(courses[0], {title:'t', text:'x', code:'~~~', practice:'p'}, '').includes('~~~~\\n~~~\\n~~~~')",context));
 assert(vm.runInContext("lessonMarkdown(courses[0], courses[0].lessons[0], 'Private note').includes('Private note')",context));
 context.window.confirm = () => false;
@@ -374,6 +375,8 @@ for (const item of precache) assert(fs.existsSync(item), `Missing precache asset
 assert(!precache.some(item => item.startsWith('vendor/')), 'vendor runtimes must not be precached');
 assert(precache.includes('daily-challenge.js'));
 assert(precache.includes('enhancements.js'));
+assert(precache.includes('lesson-material.js'));
+assert(fs.readFileSync('index.html','utf8').includes('src="lesson-material.js"'));
 assert(!fs.readFileSync('runner-worker.js','utf8').includes('cdnjs.cloudflare.com'));
 // Exercise actual JavaScript worker execution and error reporting without network dependencies.
 (async () => {

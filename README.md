@@ -8,6 +8,7 @@ Live Site: https://sayanox-university.sayanox-official-858.workers.dev/
 
 ## Key Features
 - **27 Courses & 109+ Practical Lessons**: Python, JavaScript, Rust, C, Go, SQL, HTML & CSS, Git, AI Foundations, TypeScript, React, Node.js, Next.js, PostgreSQL, GraphQL, Docker & DevOps, Linux & Bash, Networking (Cisco-style), Data Structures & Algorithms, System Design, Cloud & Kubernetes, Cybersecurity Fundamentals, Malware & Threat Defense, Quantum Computing & Post-Quantum Cryptography, and Sayanox Language Basics.
+- **Beginner deep-dives (≈ 1 hour per course)**: every lesson in the ten beginner courses (Python, Rust, C, Web, JavaScript, Computer Science, Go, SQL, Git, AI Foundations) carries a long-form "Go deeper" section (theory, worked reasoning, common traps) plus three hands-on exercises. With reading, code-along and the exercises, each beginner course is designed to take roughly 60 minutes. Completion stays self-reported. The classroom shows per-lesson and total time estimates.
 - **Industry-Style Specializations**: 3 structured 4-module career tracks (Full-Stack Software Engineering, Cloud/DevOps/Cybersecurity, AI/Data/Systems Architecture).
 - **Interactive Practice Studio**: Browser-based code playground (Python via Pyodide, SQL via sql.js, HTML/CSS/JS sandboxed preview).
 - **216 Quiz Questions**: Every course has an 8-question knowledge check with explanations and retry support.

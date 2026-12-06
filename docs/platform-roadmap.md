@@ -53,6 +53,11 @@ placeholder buttons or promises of accreditation.
   the written step-by-step walkthroughs that actually exist; no videos are
   implied. The daily coding challenge rotates through a public question bank, one
   question per UTC day, instead of showing a single fixed question.
+- Every lesson in the ten beginner courses now carries long-form "Go deeper"
+  material (about 1,100–2,100 words per course) plus three hands-on exercises
+  each (168 exercises total). Designed time investment is roughly 60 minutes per
+  beginner course including practice; time estimates are shown per lesson and per
+  course. Completion remains self-reported and unverifiable.
 - Every course now has an 8-question knowledge check (216 questions total) with
   explanations; a regression where newer courses rendered "undefined" question
   text is fixed and covered by tests.
