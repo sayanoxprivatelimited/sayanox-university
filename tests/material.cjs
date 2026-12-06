@@ -17,10 +17,12 @@ for (const f of ['course-details.js','quizzes.js','projects.js','challenges.js',
 
 const material = vm.runInContext('lessonMaterial', context);
 const INTRO = ['python','rust','c','web','javascript','cs','go','sql','git','ai'];
-assert.deepEqual(Object.keys(material).sort(), INTRO.slice().sort());
+const EXPANSION = ['typescript','devops','security','react','nodejs','linux','dsa','sysdesign','cloud','sayanox','nextjs','postgres','llm','networking','graphql','malware','quantum'];
+const ALL = [...INTRO, ...EXPANSION];
+assert.deepEqual(Object.keys(material).sort(), ALL.slice().sort());
 
 let totalWords = 0, totalExercises = 0;
-for (const id of INTRO) {
+for (const id of ALL) {
   const lessons = vm.runInContext('courses', context).find(c => c.id === id).lessons;
   assert.equal(material[id].length, lessons.length, `${id} material must match lesson count`);
   let courseWords = 0;
@@ -37,12 +39,19 @@ for (const id of INTRO) {
   totalExercises += material[id].reduce((sum, item) => sum + item.exercises.length, 0);
   console.log(`${id.padEnd(12)} ${material[id].length} lessons, ~${courseWords} words, est. ${vm.runInContext(`courses.find(c=>c.id==='${id}').lessons.reduce((sum,_,i)=>sum+lessonMinutes('${id}',i),0)`, context)} min with practice`);
 }
-assert(totalWords >= 13000, `expected >=13k material words, got ${totalWords}`);
-assert.equal(totalExercises, INTRO.reduce((sum, id) => sum + material[id].length * 5, 0));
+assert(totalWords >= 20000, `expected >=20k material words, got ${totalWords}`);
+assert.equal(totalExercises, ALL.reduce((sum, id) => sum + material[id].length * 5, 0));
 // Every beginner course must demand at least ~5 hours of focused practice.
 for (const id of INTRO) {
   const total = vm.runInContext(`courses.find(c=>c.id==='${id}').lessons.reduce((sum,_,i)=>sum+lessonMinutes('${id}',i),0)`, context);
   assert(total >= 300, `${id} estimates only ${total} minutes; expected >=300 (~5 hours)`);
+}
+// Expansion courses are 3-4 lessons, so use a per-lesson sanity gate instead.
+for (const id of EXPANSION) {
+  for (let i = 0; i < material[id].length; i++) {
+    const mins = vm.runInContext(`lessonMinutes('${id}',${i})`, context);
+    assert(mins >= 45, `${id} lesson ${i} estimates only ${mins} minutes; expected >=45`);
+  }
 }
 
 // The lesson view actually renders the new section.

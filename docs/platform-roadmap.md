@@ -53,13 +53,15 @@ placeholder buttons or promises of accreditation.
   the written step-by-step walkthroughs that actually exist; no videos are
   implied. The daily coding challenge rotates through a public question bank, one
   question per UTC day, instead of showing a single fixed question.
-- Every lesson in the ten beginner courses now carries four long-form sections
+- Every lesson in the ten beginner courses carries four long-form sections
   (execution model, memory semantics, design rationale, traps and patterns) plus
-  five multi-part lab exercises (280 exercises total, ~23,600 words of section
-  body and exercises). The classroom shows time estimates; each beginner course
-  is designed to require at least five hours of focused practice including
-  exercises, on top of the guided project. Completion remains self-reported and
-  unverifiable.
+  five multi-part lab exercises (280 exercises). Every lesson in the 17 expansion
+  courses got the same treatment (265 exercises). All deep-dive material totals
+  ~47,700 words across sections and exercises. The classroom shows time
+  estimates; each beginner course is designed to require at least five hours of
+  focused practice including exercises, on top of the guided project; expansion
+  courses (3–4 lessons) estimate ~200–280 minutes each. Completion remains
+  self-reported and unverifiable.
 - Every course now has an 8-question knowledge check (216 questions total) with
   explanations; a regression where newer courses rendered "undefined" question
   text is fixed and covered by tests.
