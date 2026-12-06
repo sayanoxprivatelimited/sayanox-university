@@ -26,7 +26,7 @@ for (const id of INTRO) {
   let courseWords = 0;
   for (const [i, item] of material[id].entries()) {
     assert(Array.isArray(item.sections) && item.sections.length >= 3, `${id}[${i}] needs >=3 sections`);
-    assert(Array.isArray(item.exercises) && item.exercises.length === 3, `${id}[${i}] needs 3 exercises`);
+    assert(Array.isArray(item.exercises) && item.exercises.length === 5, `${id}[${i}] needs 5 substantive exercises`);
     for (const s of item.sections) {
       assert(s.h && s.h.length > 5, `${id}[${i}] section heading`);
       assert(typeof s.body === 'string' && s.body.split(/\s+/).length >= 45, `${id}[${i}] section body needs substance (${s.h})`);
@@ -37,8 +37,13 @@ for (const id of INTRO) {
   totalExercises += material[id].reduce((sum, item) => sum + item.exercises.length, 0);
   console.log(`${id.padEnd(12)} ${material[id].length} lessons, ~${courseWords} words, est. ${vm.runInContext(`courses.find(c=>c.id==='${id}').lessons.reduce((sum,_,i)=>sum+lessonMinutes('${id}',i),0)`, context)} min with practice`);
 }
-assert(totalWords >= 10000, `expected >=10k material words, got ${totalWords}`);
-assert.equal(totalExercises, INTRO.reduce((sum, id) => sum + material[id].length * 3, 0));
+assert(totalWords >= 13000, `expected >=13k material words, got ${totalWords}`);
+assert.equal(totalExercises, INTRO.reduce((sum, id) => sum + material[id].length * 5, 0));
+// Every beginner course must demand at least ~5 hours of focused practice.
+for (const id of INTRO) {
+  const total = vm.runInContext(`courses.find(c=>c.id==='${id}').lessons.reduce((sum,_,i)=>sum+lessonMinutes('${id}',i),0)`, context);
+  assert(total >= 300, `${id} estimates only ${total} minutes; expected >=300 (~5 hours)`);
+}
 
 // The lesson view actually renders the new section.
 vm.runInContext("openCourse('python'); currentLesson = 0; currentView = 'lesson'; renderDialog();", context);
@@ -46,6 +51,6 @@ const html = el('dialogContent').innerHTML;
 assert(html.includes('Go deeper'));
 assert(html.includes('Practice exercises'));
 const slots = vm.runInContext('textSlots', context).join(' ');
-assert(slots.includes('Why Python feels different'));
+assert(slots.includes('How Python executes your code'));
 console.log('Material words:', totalWords, 'exercises:', totalExercises);
 console.log('Beginner-course deep-dive material passed.');
