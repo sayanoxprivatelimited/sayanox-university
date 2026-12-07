@@ -62,6 +62,12 @@ placeholder buttons or promises of accreditation.
   focused practice including exercises, on top of the guided project; expansion
   courses (3–4 lessons) estimate ~200–280 minutes each. Completion remains
   self-reported and unverifiable.
+- The guided project is now a compulsory gate for the course certificate:
+  the learner must check off every project step (self-attested, stored in this
+  browser) in addition to all lessons and a 70% quiz pass. The certificate view
+  lists three requirements and the guided-project badge shows a check when done;
+  no submission or grading is implied — the gate is self-enforced, not
+  verified.
 - Every course now has an 8-question knowledge check (216 questions total) with
   explanations; a regression where newer courses rendered "undefined" question
   text is fixed and covered by tests.
@@ -104,8 +110,9 @@ placeholder buttons or promises of accreditation.
    would need isolated server-side execution with strict resource limits.
 3. **Assessment and certificates:** optional final assessments, explainable
    scoring and accessibility accommodations. Today certificate creation requires
-   every lesson complete plus at least 70% on the local 8-question knowledge
-   check; this is still self-reported practice, not a proctored or independently
+   every lesson complete, at least 70% on the local 8-question knowledge
+   check, and a fully checked guided-project checklist; this is still
+   self-reported practice, not a proctored or independently
    verified exam, and certificates remain local and not independently verified. A future issuance service may
    let a public page check that an ID was issued by this platform, but that alone
    is not identity verification, proctoring or accreditation. The requested guest

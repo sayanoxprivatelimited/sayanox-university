@@ -52,10 +52,11 @@ accessible media, deeper assessments and usability testing remain important.
 
 ## Trust and assessment update
 
-- Beginner course certificates now require every lesson complete plus at least
-  70% on an 8-question local knowledge check (216 questions across 27 courses).
-  This raises the bar above a pure self-reported click, but the quiz answers are
-  public and local, so it is still not a verified, proctored or accredited exam
+- Beginner course certificates now require every lesson complete, at least
+  70% on an 8-question local knowledge check (216 questions across 27 courses),
+  and a fully checked guided-project checklist. This raises the bar above a pure
+  self-reported click, but the quiz answers are public and the checklist is
+  self-attested, so it is still not a verified, proctored or accredited exam
   and does not establish identity or mastery.
 - Homepage counters are derived from the real curriculum, the former video
   section now describes the written walkthroughs that exist, and the daily

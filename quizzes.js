@@ -1,4 +1,4 @@
-// Short formative checks, not a proctored assessment or certificate requirement.
+// Short formative checks. A 70% pass is required to create a self-reported certificate, but these are not proctored or verified exams.
 const quizzes = {
   python: [
     {q:'What does print() do?', options:['Displays a value','Creates a file','Imports a module'], answer:0, explanation:'print() writes a representation of a value to standard output.'},

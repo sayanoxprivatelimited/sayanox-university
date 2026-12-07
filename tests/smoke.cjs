@@ -33,6 +33,7 @@ assert(vm.runInContext("lessonMarkdown(courses[0], courses[0].lessons[5], '').in
 assert.equal(el('courseCount').textContent, String(vm.runInContext('courses.length',context)).padStart(2, '0'));
 assert.equal((el('courseGrid').innerHTML.match(/class="course-card"/g)||[]).length,27);
 assert.equal(vm.runInContext('courses.filter(c => courseProjects[c.id]).every(c => courseProjects[c.id].tasks.length >= 4)',context),true);
+assert.equal(vm.runInContext('courses.every(c => { const p = courseProjects[c.id]; return p && p.title && p.level && p.brief && p.outcomes.length >= 2 && p.tasks.length >= 4 && p.tasks.every(t => typeof t === "string" && t.length > 10) && Array.isArray(p.review) && p.review.length >= 3 && p.stretch; })',context),true);
 assert.equal(vm.runInContext('courses.filter(c => quizzes[c.id]).every(c => quizzes[c.id].length >= 1 && quizFor(c).every(q => q.answer >= 0 && q.answer < q.options.length))',context),true);
 // Every course has a full knowledge check, and question text uses the `q` key
 // the classroom renders (regression: newer courses once showed "undefined").
@@ -181,6 +182,11 @@ for (let i=5;i<vm.runInContext('currentCourse.lessons.length',context);i++) {
   vm.runInContext(`currentLesson=${i}`,context);
   el('dialogContent').onclick({target:{closest(sel){return sel==='[data-action]'?{dataset:{action:'complete'}}:null}}});
 }
+// The guided project checklist is a compulsory certificate gate.
+const pythonProjectTasks = vm.runInContext('courseProjects.python.tasks.length', context);
+for (let i = 1; i < pythonProjectTasks; i++) {
+  el('dialogContent').onchange({target:{matches(){return true},dataset:{projectTask:String(i)},checked:true}});
+}
 vm.runInContext("currentView='certificate'; renderDialog()",context);
 assert(el('dialogContent').innerHTML.includes('id="certificateForm"'));
 vm.runInContext("printCertificate('<Student>', currentCourse)",context);
@@ -190,20 +196,28 @@ assert(vm.runInContext("textSlots.includes('<Student>')", context));
 assert(el('printArea').innerHTML.includes('Sayan Mahata'));
 assert(el('printArea').innerHTML.includes('This checks the ID format only. Certificates are self-reported and not independently verified.'));
 assert.equal(JSON.parse(store.get('sayanox-certificates-v1'))[0].id, 'SU-' + '0C'.repeat(16));
-// Certificate creation also requires the knowledge-check pass mark (70%).
+// Certificate creation also requires the knowledge-check pass mark (70%) and the guided-project checklist.
 vm.runInContext("openCourse('typescript'); progress.typescript = currentCourse.lessons.map((_, i) => i); saveProgress(); currentView = 'certificate'; quizScores.typescript = 5; renderDialog();", context);
 assert(!el('dialogContent').innerHTML.includes('id="certificateForm"'));
 assert(el('dialogContent').innerHTML.includes('70%'));
+assert(el('dialogContent').innerHTML.includes('Three steps unlock'));
+assert(el('dialogContent').innerHTML.includes('guided project steps'));
 printed = false;
 vm.runInContext("printCertificate('Student', currentCourse)", context);
-assert(!printed); // blocked until the quiz is passed
+assert(!printed); // blocked until the quiz is passed and the project checklist is complete
 vm.runInContext("quizScores.typescript = 6; renderDialog();", context);
+assert(!el('dialogContent').innerHTML.includes('id="certificateForm"')); // project checklist is still required
+const tsProjectTasks = vm.runInContext('courseProjects.typescript.tasks.length', context);
+for (let i = 0; i < tsProjectTasks; i++) {
+  el('dialogContent').onchange({target:{matches(){return true},dataset:{projectTask:String(i)},checked:true}});
+}
+vm.runInContext("currentView = 'certificate'; renderDialog();", context);
 assert(el('dialogContent').innerHTML.includes('id="certificateForm"'));
 // Backup validates known keys and restores only application-owned data.
 store.set('unrelated-app-key','keep');
 const backup = vm.runInContext('collectBackup()', context);
 assert.equal(backup.data['sayanox-notes-python-0'], 'My notes');
-assert.equal(backup.data['sayanox-project-python'], '[0]');
+assert.equal(backup.data['sayanox-project-python'], JSON.stringify([...Array(pythonProjectTasks).keys()]));
 assert(JSON.parse(backup.data['sayanox-certificates-v1'])[0].id.startsWith('SU-'));
 assert.equal(backup.data['unrelated-app-key'], undefined);
 store.set('sayanox-advanced-progress-v1','{"python-intermediate":[0,8]}');
