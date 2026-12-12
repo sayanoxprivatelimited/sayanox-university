@@ -53,6 +53,16 @@ placeholder buttons or promises of accreditation.
   the written step-by-step walkthroughs that actually exist; no videos are
   implied. The daily coding challenge rotates through a public question bank, one
   question per UTC day, instead of showing a single fixed question.
+- SEO structured data is now inline JSON-LD (identical to schema.json): a
+  knowledge graph with EducationalOrganization, Person (founder), WebSite, an
+  ItemList of all 27 courses with descriptions and per-course URLs, and a
+  FAQPage matching the visible five FAQs. `advanced/` and `learning-paths/`
+  gained canonical/OpenGraph/Twitter metadata. `robots.txt` explicitly allows AI
+  answer engines; `llms.txt` indexes all 27 courses, the license and the
+  credential disclaimer. `tests/seo.cjs` (run in CI) enforces sitemap/canonical
+  consistency, inline JSON-LD parity with schema.json, and robots/llms.txt
+  truthfulness, so "students find the site" is an engineering property, not a
+  hope.
 - Every lesson in the ten beginner courses carries four long-form sections
   (execution model, memory semantics, design rationale, traps and patterns) plus
   five multi-part lab exercises (280 exercises). Every lesson in the 17 expansion

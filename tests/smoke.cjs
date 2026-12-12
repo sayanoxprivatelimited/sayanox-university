@@ -321,8 +321,15 @@ const bootstrap = preview.match(/<script>([\s\S]*?)<\/script>/)[1];
 const bootstrapHash = "'sha256-" + cryptoNode.createHash('sha256').update(bootstrap).digest('base64') + "'";
 assert(preview.includes(bootstrapHash));
 assert(applyCloudflare('/preview.html')['content-security-policy'].includes(bootstrapHash));
-for (const file of ['index.html','verify/index.html','courses.html','about/index.html','contact/index.html','privacy/index.html','terms/index.html','roadmap/index.html']) {
-  for (const script of fs.readFileSync(file,'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) assert(/\bsrc=/.test(script[1]) && !script[2].trim(), `Unexpected inline script in ${file}`);
+for (const file of ['index.html','verify/index.html','courses.html','about/index.html','contact/index.html','privacy/index.html','terms/index.html','roadmap/index.html','advanced/index.html','learning-paths/index.html']) {
+  for (const script of fs.readFileSync(file,'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    // application/ld+json is inert structured data, not executable JavaScript.
+    if (/type\s*=\s*["']application\/ld\+json["']/.test(script[1])) {
+      assert.doesNotThrow(() => JSON.parse(script[2]), `Invalid JSON-LD in ${file}`);
+      continue;
+    }
+    assert(/\bsrc=/.test(script[1]) && !script[2].trim(), `Unexpected inline script in ${file}`);
+  }
 }
 const siteUrl = fs.readFileSync('site-url.txt','utf8').trim();
 assert(html.includes(`rel="canonical" href="${siteUrl}"`));

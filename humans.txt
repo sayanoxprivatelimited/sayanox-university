@@ -6,6 +6,8 @@
   GitHub: https://github.com/sayan9168
   ORCID: https://orcid.org/0009-0002-3491-6570
   Location: India
+  Source Code: https://github.com/sayanoxprivatelimited/sayanox-university
+  Site: https://sayanox-university.sayanox-official-858.workers.dev/
 
 /* SITE */
   Name: Sayanox University
