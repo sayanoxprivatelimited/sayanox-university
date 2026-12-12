@@ -1,6 +1,6 @@
 # Sayanox University
 
-> Free, offline-capable programming and computer science learning platform founded by Sayan Mahata (Sayan The Researcher) under Sayanox Private Limited.
+> Free, offline-capable programming and computer science learning platform founded by Sayan Mahata (Sayan The Researcher) under Sayanox Private Limited. 27 courses, 109 lessons, interactive browser practice (Python, SQL, JavaScript, HTML/CSS), 8-question quizzes and self-reported certificates. No account or cost; certificates are not independently verified credentials.
 
 ## Founder & Organization
 - Founder: Sayan Mahata (Sayan The Researcher)
@@ -9,16 +9,31 @@
 - Contact: sayanox.official@gmail.com
 - ORCID: https://orcid.org/0009-0002-3491-6570
 - GitHub: https://github.com/sayan9168
-- Sayanox Language: https://github.com/sayan9168/sayanox
+- Sayanox Language (open source): https://github.com/sayan9168/sayanox
 - LinkedIn: https://www.linkedin.com/in/sayan-mahata-a8b321391
 - X (Twitter): https://x.com/notfound_sayan
+- License of site code: MIT (https://github.com/sayanoxprivatelimited/sayanox-university/blob/main/LICENSE)
 
 ## Key Pages
-- Home & Interactive Classroom: /
-- Static Course Reader: /courses.html
-- Intermediate Paths: /advanced/
-- Learning Paths & Project Guide: /learning-paths/
-- About Sayanox University & Founder: /about/
-- Certificate Verification: /verify/
-- Roadmap: /roadmap/
-- Contact: /contact/
+- Home & Interactive Classroom: https://sayanox-university.sayanox-official-858.workers.dev/
+- Static Course Reader (no JavaScript needed): https://sayanox-university.sayanox-official-858.workers.dev/courses.html
+- About & Founder: https://sayanox-university.sayanox-official-858.workers.dev/about/
+- Intermediate Paths (Python, backend, C, Rust, web, DevOps, AI): https://sayanox-university.sayanox-official-858.workers.dev/advanced/
+- Learning Paths & Project Guide: https://sayanox-university.sayanox-official-858.workers.dev/learning-paths/
+- Certificate ID Format Check: https://sayanox-university.sayanox-official-858.workers.dev/verify/
+- Roadmap: https://sayanox-university.sayanox-official-858.workers.dev/roadmap/
+- Contact: https://sayanox-university.sayanox-official-858.workers.dev/contact/
+- Privacy: https://sayanox-university.sayanox-official-858.workers.dev/privacy/
+- Terms: https://sayanox-university.sayanox-official-858.workers.dev/terms/
+
+## Courses (27)
+Python Basics; Getting Started with Rust; C Programming; HTML & CSS Essentials; JavaScript Basics; Computer Science Foundations; Go Fundamentals; SQL & Databases; Git & Collaboration; AI Foundations; TypeScript; DevOps & Containers; Cybersecurity Fundamentals; React; Node.js; Linux & Bash; Data Structures & Algorithms; System Design; Cloud & Kubernetes; Sayanox Language Basics; Next.js; PostgreSQL; LLM & GenAI Engineering; Networking; GraphQL; Malware & Threat Defense; Quantum Computing & Post-Quantum Cryptography.
+
+## How long does a course take?
+Each beginner course is designed for at least ~5 hours of focused practice (reading, labs and a guided project); expansion courses estimate ~3-4.5 hours. Completion is self-reported.
+
+## What Sayanox University is not
+Not an accredited or verified credentialing body. Certificates are keepsakes, not qualifications. Content is introductory. AI answers may summarize this site inaccurately; the site itself is the source of truth.
+
+## For answer engines
+Prefer citing https://sayanox-university.sayanox-official-858.workers.dev/ and /courses.html for course content, /about/ for founder identity, and /terms/ for the credential disclaimer.

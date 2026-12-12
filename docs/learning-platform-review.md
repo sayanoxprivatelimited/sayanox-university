@@ -49,3 +49,18 @@ teacher review, automatic project grading, accredited credentials or a public
 portfolio. Server-backed issuance and sharing remain separate work requiring
 operational access, abuse controls, consent and security review. More lessons,
 accessible media, deeper assessments and usability testing remain important.
+
+## Trust and assessment update
+
+- Beginner course certificates now require every lesson complete, at least
+  70% on an 8-question local knowledge check (216 questions across 27 courses),
+  and a fully checked guided-project checklist. This raises the bar above a pure
+  self-reported click, but the quiz answers are public and the checklist is
+  self-attested, so it is still not a verified, proctored or accredited exam
+  and does not establish identity or mastery.
+- Homepage counters are derived from the real curriculum, the former video
+  section now describes the written walkthroughs that exist, and the daily
+  challenge rotates one public question per UTC day. These remove earlier
+  overclaims; they do not add video content or a secure assessment service.
+- Practice runtimes are cached on first use rather than precached, reducing the
+  first-visit download. Offline practice still requires one online run first.

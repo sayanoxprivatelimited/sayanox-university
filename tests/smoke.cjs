@@ -10,7 +10,7 @@ let printed = false;
 const store = new Map();
 let fakeAnswers = ['0','0','0','0','0','0','0','0'];
 class FakeFormData { get(key) { return fakeAnswers[Number(key.replace('question',''))] ?? null; } }
-const context = {document:{getElementById:el,querySelectorAll:()=>filters,createTreeWalker:()=>({nextNode(){return false}}),createElement:()=>({textContent:'',className:''}),createTextNode:text=>({textContent:text})},localStorage:{getItem(key){return store.has(key) ? store.get(key) : null},setItem(key,value){store.set(key,value)},removeItem(key){store.delete(key)}},window:{print(){printed=true},confirm(){return true},location:{search:''}},URL,URLSearchParams,FormData:FakeFormData,crypto:{getRandomValues(a){a.fill(12);return a}},Intl,Date,console,setTimeout,clearTimeout};
+const context = {document:{getElementById:el,querySelectorAll:()=>filters,createTreeWalker:()=>({nextNode(){return false}}),createElement:()=>({textContent:'',className:''}),createTextNode:text=>({textContent:text})},localStorage:{getItem(key){return store.has(key) ? store.get(key) : null},setItem(key,value){store.set(key,value)},removeItem(key){store.delete(key)}},window:{print(){printed=true},confirm(){return true},alert(){},location:{search:''}},URL,URLSearchParams,FormData:FakeFormData,crypto:{getRandomValues(a){a.fill(12);return a}},Intl,Date,console,setTimeout,clearTimeout};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('course-details.js','utf8'), context);
 vm.runInContext(fs.readFileSync('quizzes.js','utf8'), context);
@@ -18,6 +18,7 @@ vm.runInContext(fs.readFileSync('projects.js','utf8'), context);
 vm.runInContext(fs.readFileSync('challenges.js','utf8'), context);
 vm.runInContext(fs.readFileSync('lesson-extras.js','utf8'), context);
 vm.runInContext(fs.readFileSync('curriculum-expansion.js','utf8'), context);
+vm.runInContext(fs.readFileSync('lesson-material.js','utf8'), context);
 vm.runInContext(fs.readFileSync('app.js','utf8'), context);
 vm.runInContext(fs.readFileSync('advanced/catalog.js','utf8'), context);
 vm.runInContext(fs.readFileSync('backup.js','utf8'), context);
@@ -32,7 +33,11 @@ assert(vm.runInContext("lessonMarkdown(courses[0], courses[0].lessons[5], '').in
 assert.equal(el('courseCount').textContent, String(vm.runInContext('courses.length',context)).padStart(2, '0'));
 assert.equal((el('courseGrid').innerHTML.match(/class="course-card"/g)||[]).length,27);
 assert.equal(vm.runInContext('courses.filter(c => courseProjects[c.id]).every(c => courseProjects[c.id].tasks.length >= 4)',context),true);
+assert.equal(vm.runInContext('courses.every(c => { const p = courseProjects[c.id]; return p && p.title && p.level && p.brief && p.outcomes.length >= 2 && p.tasks.length >= 4 && p.tasks.every(t => typeof t === "string" && t.length > 10) && Array.isArray(p.review) && p.review.length >= 3 && p.stretch; })',context),true);
 assert.equal(vm.runInContext('courses.filter(c => quizzes[c.id]).every(c => quizzes[c.id].length >= 1 && quizFor(c).every(q => q.answer >= 0 && q.answer < q.options.length))',context),true);
+// Every course has a full knowledge check, and question text uses the `q` key
+// the classroom renders (regression: newer courses once showed "undefined").
+assert.equal(vm.runInContext('courses.every(c => quizzes[c.id] && quizzes[c.id].length >= 8 && quizzes[c.id].every(q => typeof q.q === "string" && q.q.length > 5 && q.explanation && q.options.length >= 3))',context),true);
 assert.equal(vm.runInContext('courses.every(c => c.lessons.length >= 3 && c.lessons.every(l => l.title && l.text && l.code && l.practice))',context),true);
 // Search result content and syntax tokens are rendered as text, not markup.
 const payload = '</strong><img src=x onerror=alert(1)>';
@@ -133,7 +138,7 @@ assert(vm.runInContext("searchLessons('indentation python').some(r => r.course.i
 assert.equal(vm.runInContext("searchLessons('not-a-real-lesson').length",context), 0);
 assert(vm.runInContext("searchLessons('PRINT(\"HELLO, WORLD!\")').some(r => r.course.id === 'python')",context));
 assert.equal(vm.runInContext("searchLessons('uniqueprivatenote').length",context),0);
-assert.equal(vm.runInContext("lessonMinutes(courses[0].lessons[0]) >= 3",context), true);
+assert.equal(vm.runInContext("lessonMinutes(courses[0].id, 0) >= 4",context), true);
 assert(vm.runInContext("lessonMarkdown(courses[0], {title:'t', text:'x', code:'~~~', practice:'p'}, '').includes('~~~~\\n~~~\\n~~~~')",context));
 assert(vm.runInContext("lessonMarkdown(courses[0], courses[0].lessons[0], 'Private note').includes('Private note')",context));
 context.window.confirm = () => false;
@@ -177,6 +182,11 @@ for (let i=5;i<vm.runInContext('currentCourse.lessons.length',context);i++) {
   vm.runInContext(`currentLesson=${i}`,context);
   el('dialogContent').onclick({target:{closest(sel){return sel==='[data-action]'?{dataset:{action:'complete'}}:null}}});
 }
+// The guided project checklist is a compulsory certificate gate.
+const pythonProjectTasks = vm.runInContext('courseProjects.python.tasks.length', context);
+for (let i = 1; i < pythonProjectTasks; i++) {
+  el('dialogContent').onchange({target:{matches(){return true},dataset:{projectTask:String(i)},checked:true}});
+}
 vm.runInContext("currentView='certificate'; renderDialog()",context);
 assert(el('dialogContent').innerHTML.includes('id="certificateForm"'));
 vm.runInContext("printCertificate('<Student>', currentCourse)",context);
@@ -186,11 +196,28 @@ assert(vm.runInContext("textSlots.includes('<Student>')", context));
 assert(el('printArea').innerHTML.includes('Sayan Mahata'));
 assert(el('printArea').innerHTML.includes('This checks the ID format only. Certificates are self-reported and not independently verified.'));
 assert.equal(JSON.parse(store.get('sayanox-certificates-v1'))[0].id, 'SU-' + '0C'.repeat(16));
+// Certificate creation also requires the knowledge-check pass mark (70%) and the guided-project checklist.
+vm.runInContext("openCourse('typescript'); progress.typescript = currentCourse.lessons.map((_, i) => i); saveProgress(); currentView = 'certificate'; quizScores.typescript = 5; renderDialog();", context);
+assert(!el('dialogContent').innerHTML.includes('id="certificateForm"'));
+assert(el('dialogContent').innerHTML.includes('70%'));
+assert(el('dialogContent').innerHTML.includes('Three steps unlock'));
+assert(el('dialogContent').innerHTML.includes('guided project steps'));
+printed = false;
+vm.runInContext("printCertificate('Student', currentCourse)", context);
+assert(!printed); // blocked until the quiz is passed and the project checklist is complete
+vm.runInContext("quizScores.typescript = 6; renderDialog();", context);
+assert(!el('dialogContent').innerHTML.includes('id="certificateForm"')); // project checklist is still required
+const tsProjectTasks = vm.runInContext('courseProjects.typescript.tasks.length', context);
+for (let i = 0; i < tsProjectTasks; i++) {
+  el('dialogContent').onchange({target:{matches(){return true},dataset:{projectTask:String(i)},checked:true}});
+}
+vm.runInContext("currentView = 'certificate'; renderDialog();", context);
+assert(el('dialogContent').innerHTML.includes('id="certificateForm"'));
 // Backup validates known keys and restores only application-owned data.
 store.set('unrelated-app-key','keep');
 const backup = vm.runInContext('collectBackup()', context);
 assert.equal(backup.data['sayanox-notes-python-0'], 'My notes');
-assert.equal(backup.data['sayanox-project-python'], '[0]');
+assert.equal(backup.data['sayanox-project-python'], JSON.stringify([...Array(pythonProjectTasks).keys()]));
 assert(JSON.parse(backup.data['sayanox-certificates-v1'])[0].id.startsWith('SU-'));
 assert.equal(backup.data['unrelated-app-key'], undefined);
 store.set('sayanox-advanced-progress-v1','{"python-intermediate":[0,8]}');
@@ -294,8 +321,15 @@ const bootstrap = preview.match(/<script>([\s\S]*?)<\/script>/)[1];
 const bootstrapHash = "'sha256-" + cryptoNode.createHash('sha256').update(bootstrap).digest('base64') + "'";
 assert(preview.includes(bootstrapHash));
 assert(applyCloudflare('/preview.html')['content-security-policy'].includes(bootstrapHash));
-for (const file of ['index.html','verify/index.html','courses.html','about/index.html','contact/index.html','privacy/index.html','terms/index.html','roadmap/index.html']) {
-  for (const script of fs.readFileSync(file,'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) assert(/\bsrc=/.test(script[1]) && !script[2].trim(), `Unexpected inline script in ${file}`);
+for (const file of ['index.html','verify/index.html','courses.html','about/index.html','contact/index.html','privacy/index.html','terms/index.html','roadmap/index.html','advanced/index.html','learning-paths/index.html']) {
+  for (const script of fs.readFileSync(file,'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    // application/ld+json is inert structured data, not executable JavaScript.
+    if (/type\s*=\s*["']application\/ld\+json["']/.test(script[1])) {
+      assert.doesNotThrow(() => JSON.parse(script[2]), `Invalid JSON-LD in ${file}`);
+      continue;
+    }
+    assert(/\bsrc=/.test(script[1]) && !script[2].trim(), `Unexpected inline script in ${file}`);
+  }
 }
 const siteUrl = fs.readFileSync('site-url.txt','utf8').trim();
 assert(html.includes(`rel="canonical" href="${siteUrl}"`));
@@ -346,8 +380,24 @@ assert(fs.readFileSync('robots.txt','utf8').includes(`Sitemap: ${new URL('sitema
 const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
 assert(!/^[a-z]+:/i.test(manifest.start_url) && !/^[a-z]+:/i.test(manifest.scope));
 for (const id of vm.runInContext("courses.slice(0, 10).map(c => c.id)",context)) { assert(html.includes(`courses.html#${id}`)); assert(staticCourses.includes(`id="${id}"`)); }
-const swContext = {self:{addEventListener(){}}}; vm.createContext(swContext); vm.runInContext(fs.readFileSync('sw.js','utf8'),swContext);
-for (const item of vm.runInContext('FILES',swContext)) assert(fs.existsSync(item), `Missing precache asset: ${item}`);
+const swHandlers = {};
+const runtimeCache = new Map();
+let networkCalls = 0;
+const swContext = {
+  self:{addEventListener:(type, fn) => { swHandlers[type] = fn; }, location:{origin:'https://site.example'}},
+  URL,
+  caches:{open:async () => ({put:async (req, res) => { runtimeCache.set(req.url, res); }, addAll:async () => {}}), match:async req => runtimeCache.get(req.url), keys:async () => []},
+  fetch:async req => { networkCalls += 1; return {ok:true, url:req.url, clone(){ return {cloned:true, url:req.url}; }}; }
+};
+vm.createContext(swContext); vm.runInContext(fs.readFileSync('sw.js','utf8'),swContext);
+const precache = vm.runInContext('FILES',swContext);
+for (const item of precache) assert(fs.existsSync(item), `Missing precache asset: ${item}`);
+// Heavy practice runtimes download on first use instead of on first visit.
+assert(!precache.some(item => item.startsWith('vendor/')), 'vendor runtimes must not be precached');
+assert(precache.includes('daily-challenge.js'));
+assert(precache.includes('enhancements.js'));
+assert(precache.includes('lesson-material.js'));
+assert(fs.readFileSync('index.html','utf8').includes('src="lesson-material.js"'));
 assert(!fs.readFileSync('runner-worker.js','utf8').includes('cdnjs.cloudflare.com'));
 // Exercise actual JavaScript worker execution and error reporting without network dependencies.
 (async () => {
@@ -361,5 +411,15 @@ assert(!fs.readFileSync('runner-worker.js','utf8').includes('cdnjs.cloudflare.co
   assert.match(messages.pop().output, /passed/);
   await workerContext.self.onmessage({data:{mode:'javascript',code:'throw new Error("bad code")'}});
   assert.match(messages.pop().output, /bad code/);
+  // Service worker caches vendor runtimes on first use, then serves them offline.
+  const vendorReq = {method:'GET', url:'https://site.example/vendor/pyodide/pyodide.js'};
+  const ev1 = {request:vendorReq, respondWith(p){this.p=p;}};
+  swHandlers.fetch(ev1); const res1 = await ev1.p;
+  assert(res1 && res1.ok); assert(runtimeCache.has(vendorReq.url)); assert.equal(networkCalls,1);
+  const ev2 = {request:vendorReq, respondWith(p){this.p=p;}};
+  swHandlers.fetch(ev2); await ev2.p; assert.equal(networkCalls,1); // served from cache
+  const cssReq = {method:'GET', url:'https://site.example/styles.css'};
+  const ev3 = {request:cssReq, respondWith(p){this.p=p;}};
+  swHandlers.fetch(ev3); await ev3.p; assert.equal(networkCalls,2); assert(!runtimeCache.has(cssReq.url));
   console.log('Smoke tests passed: classroom, projects, notes, quiz, backup validation, certificate and JS runner.');
 })().catch(e => {console.error(e); process.exitCode=1;});
