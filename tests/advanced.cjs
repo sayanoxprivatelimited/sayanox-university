@@ -51,4 +51,33 @@ assert.equal((html.match(/class=\"directory-card\"/g)||[]).length,7);
 assert.equal((html.match(/class=\"course-outcomes\"/g)||[]).length,7);
 assert(html.includes('id=\"advanced-resume\"'));
 
+// Intermediate certificates (static wiring + pure gate/builder logic)
+const advHtml = fs.readFileSync('advanced/index.html','utf8');
+assert(advHtml.includes('id="intermediateCertificates"'));
+assert(advHtml.includes('id="certificate-themes.js"') || advHtml.includes('certificate-themes.js'));
+assert.equal((advHtml.match(/intermediate-certificate-row" data-cert-path=/g)||[]).length,7);
+assert.equal((advHtml.match(/data-create-cert=/g)||[]).length,7);
+assert(advHtml.includes('id="advancedCertificateStatus"'));
+assert(advHtml.includes('id="printArea"'));
+assert(advHtml.includes('Publicly verifiable certificates for these paths are not available yet'));
+const themesContext = vm.createContext({Intl});
+vm.runInContext(fs.readFileSync('certificate-themes.js','utf8'),themesContext);
+const runThemes = s => vm.runInContext(s, themesContext);
+assert.equal(runThemes('Object.keys(intermediateCertificateThemes).length'),7);
+assert.equal(runThemes('Object.values(intermediateCertificateThemes).every(t => /^#[0-9a-f]{6}$/i.test(t.accent) && /^[A-Z0-9]{1,4}$/.test(t.monogram) && t.tagline.length > 5 && t.tagline.length <= 80)'),true);
+assert.equal(runThemes('new Set(Object.values(intermediateCertificateThemes).map(t=>t.monogram)).size'),7);
+assert.equal(runThemes('intermediateCertificateTheme("practical-ai").level'),'INTERMEDIATE PATH');
+assert.equal(runThemes('intermediateCertificateTheme("advanced-c").kind'),'path');
+assert.equal(runThemes('intermediateCertificateTheme("unknown").monogram'),'SX');
+assert.equal(runThemes('intermediateCertificateReady({lessonsDone:7,lessonsTotal:7,quizScore:2,quizCount:3,projectDone:4,projectTotal:4})'),false);
+assert.equal(runThemes('intermediateCertificateReady({lessonsDone:7,lessonsTotal:7,quizScore:3,quizCount:3,projectDone:4,projectTotal:4})'),true);
+assert.equal(runThemes('intermediateCertificateReady({lessonsDone:6,lessonsTotal:7,quizScore:3,quizCount:3,projectDone:4,projectTotal:4})'),false);
+assert.equal(runThemes('intermediateCertificateReady({lessonsDone:7,lessonsTotal:7,quizScore:3,quizCount:3,projectDone:3,projectTotal:4})'),false);
+assert.equal(runThemes('intermediateCertificateReady({lessonsDone:7,lessonsTotal:7,quizScore:0,quizCount:0,projectDone:4,projectTotal:4})'),false);
+assert.equal(runThemes('certificatePrintHtml({name:"<b>x</b>", title:"T", dateIso:"2026-12-12T00:00:00.000Z", id:"SU-" + "A".repeat(32), theme: intermediateCertificateTheme("practical-ai")}).includes("&lt;b&gt;x&lt;/b&gt;")'),true);
+assert.equal(runThemes('certificatePrintHtml({name:"A", title:"T", dateIso:"2026-12-12T00:00:00.000Z", id:"SU-" + "A".repeat(32), theme: intermediateCertificateTheme("practical-ai")}).includes("<b>")'),false);
+assert(runThemes('certificatePrintHtml({name:"A", title:"T", dateIso:"2026-12-12T00:00:00.000Z", id:"SU-" + "A".repeat(32), theme: intermediateCertificateTheme("advanced-web")})').includes('JSX'));
+assert(runThemes('certificatePrintHtml({name:"A", title:"T", dateIso:"2026-12-12T00:00:00.000Z", id:"SU-" + "A".repeat(32), theme: intermediateCertificateTheme("advanced-web")})').includes('self-paced learning path'));
+assert(runThemes('certificatePrintHtml({name:"A", title:"T", dateIso:"2026-12-12T00:00:00.000Z", id:"SU-" + "A".repeat(32), theme: certificateTheme({id:"python"})})').includes('self-paced course'));
+
 console.log('Advanced curriculum, static generation and runnable Python/C examples passed.');

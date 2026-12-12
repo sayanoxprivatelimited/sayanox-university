@@ -334,6 +334,44 @@ function setupReadingProgress() {
   disposeReadingProgress = () => { for (const container of containers) container.removeEventListener('scroll', update); window.removeEventListener('resize', update); disposeReadingProgress = () => {}; };
   update();
 }
+
+function certificateRecords() { try { const data = JSON.parse(localStorage.getItem('sayanox-certificates-v1') || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
+function intermediateCertificateRecords() { try { const data = JSON.parse(localStorage.getItem('sayanox-advanced-certificates-v1') || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
+function galleryDate(iso) { const date = new Date(iso); return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric'}).format(date) : 'Date unavailable'; }
+function renderMyCertificates() {
+  const panel = document.getElementById('myCertificates');
+  if (!panel) return;
+  const beginner = certificateRecords(), intermediate = intermediateCertificateRecords();
+  if (!beginner.length && !intermediate.length) { panel.hidden = true; panel.innerHTML = ''; return; }
+  const esc = value => escapeCertificateText(value);
+  const cardsFor = (records, kind) => records.map((record, index) => {
+    const title = kind === 'beginner' ? record.course : record.pathTitle;
+    const theme = kind === 'beginner' ? certificateTheme({id: (courses.find(course => course.title === record.course) || {id: ''}).id}) : intermediateCertificateTheme(record.path);
+    const label = kind === 'beginner' ? (theme.level === 'BEGINNER COURSE' ? 'Beginner' : 'Expansion') : 'Intermediate';
+    return `<article class="my-certificate" style="--cert-accent:${esc(theme.accent)}"><span class="cert-chip-seal my-certificate-seal" aria-hidden="true">${esc(theme.monogram)}</span><span class="my-certificate-info"><strong>${esc(title)}</strong><small>${label} certificate · ${esc(galleryDate(record.date))}</small><code>${esc(record.id)}</code></span><span class="my-certificate-actions"><button type="button" data-reprint-cert="${kind[0]}-${index}">Print</button><button type="button" class="my-certificate-remove" data-remove-cert="${kind[0]}-${index}">Remove</button></span></article>`;
+  }).join('');
+  panel.hidden = false;
+  panel.innerHTML = `<div class="my-certificates-head"><div><span id="myCertificatesHeading">YOUR CERTIFICATES</span><strong>Certificates you created on this device</strong></div><small>Self-reported keepsakes, not verified credentials</small></div><div class="my-certificates-grid">${cardsFor(beginner, 'beginner')}${cardsFor(intermediate, 'intermediate')}</div><p class="my-certificates-note">Removing a certificate only deletes this local record; it does not revoke anything. Certificates are self-reported and not independently verified.</p>`;
+}
+function reprintCertificate(kind, index) {
+  const records = kind === 'beginner' ? certificateRecords() : intermediateCertificateRecords();
+  const record = records[index]; if (!record) return;
+  let theme, title;
+  if (kind === 'beginner') { const course = courses.find(course => course.title === record.course); theme = certificateTheme({id: course ? course.id : ''}); title = record.course; }
+  else { theme = intermediateCertificateTheme(record.path); title = record.pathTitle; }
+  const printArea = document.getElementById('printArea');
+  if (printArea) printArea.innerHTML = certificatePrintHtml({name: record.name, title, dateIso: record.date, id: record.id, theme});
+  window.print();
+}
+function removeCertificate(kind, index) {
+  const key = kind === 'beginner' ? 'sayanox-certificates-v1' : 'sayanox-advanced-certificates-v1';
+  const records = kind === 'beginner' ? certificateRecords() : intermediateCertificateRecords();
+  if (!records[index]) return;
+  if (!window.confirm('Remove this certificate record from this browser? This cannot be undone.')) return;
+  records.splice(index, 1);
+  writeStored(key, JSON.stringify(records));
+  renderMyCertificates();
+}
 function renderSavedLessons() {
   resetTextSlots();
   const panel = document.getElementById('savedLessons');
@@ -367,6 +405,7 @@ function renderCourses() {
   renderDashboard();
   if (typeof renderStudyDashboard === 'function') renderStudyDashboard();
   renderSavedLessons();
+  if (typeof renderMyCertificates === 'function') renderMyCertificates();
   resetTextSlots();
   grid.innerHTML = filtered.map(c => `<article class="course-card"><button class="card-button" data-course="${slotText(c.id)}"><div class="card-art ${slotText(c.art)}"><span class="card-art-label">SAYANOX / LEARN</span><span class="card-art-icon">${slotText(c.icon)}</span><span class="card-orbit">✳ &nbsp; 100% FREE</span></div><div class="card-content"><div class="card-tags"><span class="tag">${slotText(c.categoryLabel)}</span><span>BEGINNER</span></div><h3>${slotText(c.title)}</h3><p>${slotText(c.description)}</p><div class="card-meta"><span>▤ &nbsp; ${c.lessons.length} lessons</span><span>✳ &nbsp; Free certificate</span><span>${doneFor(c).length ? `${doneFor(c).length}/${c.lessons.length} complete` : 'Start course ↗'}</span></div></div></button></article>`).join('');
   hydrateTextSlots(grid);
@@ -486,11 +525,10 @@ function printCertificate(name, course) {
   try { certificates = JSON.parse(localStorage.getItem('sayanox-certificates-v1') || '[]'); if (!Array.isArray(certificates)) throw new Error('Invalid certificate data'); } catch { window.alert('Certificate storage is unavailable.'); return; }
   certificates.push({id, name, course: course.title, date: new Date().toISOString()});
   if (!writeStored('sayanox-certificates-v1', JSON.stringify(certificates))) { window.alert('Could not save the certificate ID in this browser.'); return; }
+  if (typeof renderMyCertificates === 'function') renderMyCertificates();
   resetTextSlots();
-  const date = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric'}).format(new Date());
-  const certTheme = certificateTheme(course);
-  document.getElementById('printArea').innerHTML = `<div class="print-certificate" style="--cert-accent:${certTheme.accent}"><div class="cert-seal" aria-hidden="true"><span class="cert-seal-inner">${certTheme.monogram}</span></div><div class="print-brand">✳ &nbsp; SAYANOX UNIVERSITY<span class="print-level">${certTheme.level}</span></div><h1>Certificate of Completion</h1><h2>Celebrating your learning journey</h2><p>This certificate is proudly presented to</p><div class="print-name">${slotText(name)}</div><p>for completing the self-paced course</p><h2>${slotText(course.title)}</h2><p class="print-tagline">${slotText(certTheme.tagline)}</p><p>Completed on ${date}</p><p>Certificate ID: ${slotText(id)}</p><p><small>This checks the ID format only. Certificates are self-reported and not independently verified.</small></p><div class="print-signatures"><div>${slotText(name)}<small>STUDENT</small></div><div>Sayan Mahata<small>OWNER, SAYANOX</small></div></div></div>`;
-  hydrateTextSlots(document.getElementById('printArea'));
+  const printArea = document.getElementById('printArea');
+  if (printArea) printArea.innerHTML = certificatePrintHtml({name, title: course.title, dateIso: new Date().toISOString(), id, theme: certificateTheme(course)});
   window.print();
   const celebration = document.getElementById('certificateCelebration');
   if (celebration) { const slot = document.getElementById('celebrationCourse'); if (slot) slot.textContent = `${course.title} is ready. Choose “Save as PDF” in the print dialog to keep a copy.`; celebration.hidden = false; }
@@ -611,6 +649,13 @@ dialogContent.addEventListener('submit', e => {
   if (certificateReady(currentCourse)) printCertificate(name, currentCourse);
 });
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+const myCertificatesPanel = document.getElementById('myCertificates');
+if (myCertificatesPanel) myCertificatesPanel.addEventListener('click', e => {
+  const reprint = e.target.closest('[data-reprint-cert]');
+  if (reprint) { const [kind, index] = reprint.dataset.reprintCert.split('-'); reprintCertificate(kind === 'b' ? 'beginner' : 'intermediate', Number(index)); return; }
+  const remove = e.target.closest('[data-remove-cert]');
+  if (remove) { const [kind, index] = remove.dataset.removeCert.split('-'); removeCertificate(kind === 'b' ? 'beginner' : 'intermediate', Number(index)); }
+});
 const menu = document.getElementById('menuToggle');
 menu.addEventListener('click', () => { const open = document.getElementById('navLinks').classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
 document.getElementById('navLinks').addEventListener('click', e => { if (e.target.closest('a')) { document.getElementById('navLinks').classList.remove('open'); menu.setAttribute('aria-expanded','false'); } });
