@@ -1,8 +1,8 @@
 // Bump this cache version whenever any listed static asset changes.
 // Large practice runtimes under vendor/ are NOT precached: they download on
 // first use and are cached then, so a first visit stays light on mobile data.
-const CACHE = 'sayanox-static-v21';
-const FILES = ['./', 'index.html', 'assets/learning-hero.jpg', 'assets/campus-showcase.jpg', 'learning-paths/', 'courses.html', 'advanced/', 'advanced/styles.css', 'advanced/app.js', 'advanced/catalog.js', 'course-reading.js', 'styles.css', 'favicon.svg', 'social-card.png', 'manifest.webmanifest', 'theme.js', 'course-details.js', 'quizzes.js', 'projects.js', 'challenges.js', 'lesson-extras.js', 'curriculum-expansion.js', 'lesson-material.js', 'app.js', 'study.js', 'backup.js', 'offline.js', 'runner-worker.js', 'preview.html', 'verify/', 'verify.js', 'roadmap/', 'about/', 'contact/', 'privacy/', 'terms/', 'enhancements.js', 'daily-challenge.js', 'a11y.js', 'assets/icon-192.png', 'assets/icon-512.png'];
+const CACHE = 'sayanox-static-v23';
+const FILES = ['./', 'index.html', 'assets/learning-hero.jpg', 'assets/campus-showcase.jpg', 'learning-paths/', 'courses.html', 'advanced/', 'advanced/styles.css', 'advanced/app.js', 'advanced/catalog.js', 'course-reading.js', 'styles.css', 'favicon.svg', 'social-card.png', 'manifest.webmanifest', 'theme.js', 'course-details.js', 'quizzes.js', 'projects.js', 'challenges.js', 'lesson-extras.js', 'curriculum-expansion.js', 'lesson-material.js', 'app.js', 'study.js', 'backup.js', 'offline.js', 'runner-worker.js', 'preview.html', 'verify/', 'verify.js', 'roadmap/', 'about/', 'contact/', 'privacy/', 'terms/', 'enhancements.js', 'daily-challenge.js', 'a11y.js', 'certificate-themes.js', 'assets/icon-192.png', 'assets/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });

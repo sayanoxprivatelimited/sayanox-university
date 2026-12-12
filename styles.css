@@ -655,3 +655,60 @@ html[data-theme=dark] .install-button{background:#2b4534;color:#e3ede4;border-co
   html:not([data-motion="reduced"]) .celebration-burst span:nth-child(3) { animation: celebration-bob 1.3s ease-in-out .4s infinite; }
 }
 @keyframes celebration-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* Per-course certificate identity (screen chip + print theme) */
+.cert-course-chip{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:10px 12px;border:1px solid #e0e8da;border-left:4px solid var(--cert-accent,#356d48);border-radius:6px;background:#f6f9f0}
+.cert-chip-seal{display:grid;place-items:center;min-width:54px;height:54px;padding:0 8px;border:2px solid var(--cert-accent,#356d48);border-radius:50%;color:var(--cert-accent,#356d48);font:800 12px/1 var(--english);letter-spacing:1px}
+.cert-chip-text strong{display:block;font:700 12px var(--english);color:var(--ink)}
+.cert-chip-text small{display:block;font:10px/1.6 var(--english);color:#5f7264;margin-top:2px}
+html[data-theme=dark] .cert-course-chip{background:#1f3328;border-color:#3a5142;border-left-color:var(--cert-accent,#d3f36b)}
+html[data-theme=dark] .cert-chip-text small{color:#a8bda9}
+@media print {
+  .print-certificate{position:relative;border:3px double var(--cert-accent,#9aab86) !important}
+  .print-certificate h1{color:var(--cert-accent,#203b30) !important}
+  .cert-seal{position:absolute;top:24px;right:24px;width:96px;height:96px;border:3px double var(--cert-accent,#356d48);border-radius:50%;display:grid;place-items:center;color:var(--cert-accent,#356d48);transform:rotate(-12deg)}
+  .cert-seal-inner{width:68px;height:68px;border:1.5px solid var(--cert-accent,#356d48);border-radius:50%;display:grid;place-items:center;font:800 19px var(--english);letter-spacing:1.5px}
+  .print-level{display:inline-block;margin-left:14px;padding:2px 10px;border:1.5px solid var(--cert-accent,#356d48);border-radius:3px;color:var(--cert-accent,#356d48);font:700 9px var(--english);letter-spacing:2px;vertical-align:2px}
+  .print-tagline{font-style:italic;font-size:14px;color:#4a564f;margin:4px 0 0}
+}
+
+/* Homepage certificate gallery */
+.my-certificates{background:#fff;border:1px solid #dce8d7;border-radius:8px;padding:18px;margin:0 0 25px}
+.my-certificates-head{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.my-certificates-head span{font:800 8px var(--english);letter-spacing:1.2px;color:#79977a}
+.my-certificates-head strong{display:block;font:700 14px var(--english);color:#254b39;margin-top:4px}
+.my-certificates-head small{font:10px/1.6 var(--english);color:#6f8973}
+.my-certificates-grid{display:grid;gap:10px}
+.my-certificate{display:flex;align-items:center;gap:12px;border:1px solid #e2eada;border-left:4px solid var(--cert-accent,#356d48);border-radius:6px;padding:10px 12px;background:#fbfdf7}
+.my-certificate-seal{min-width:46px !important;height:46px !important;font-size:10px !important}
+.my-certificate-info{min-width:0}
+.my-certificate-info strong{display:block;font:700 12px var(--english);color:var(--ink)}
+.my-certificate-info small{display:block;font:10px/1.6 var(--english);color:#5f7264;margin:2px 0}
+.my-certificate-info code{font:10px/1.4 monospace;color:#526b5c;overflow-wrap:anywhere}
+.my-certificate-actions{display:flex;gap:8px;margin-left:auto;flex-shrink:0}
+.my-certificate-actions button{background:#edf3e9;border:1px solid #dce8d7;color:#365a42;border-radius:4px;padding:9px 12px;font:700 10px var(--english);cursor:pointer}
+.my-certificate-remove{color:#8a3b3b !important;border-color:#ecd4d4 !important;background:#fbf1ef !important}
+.my-certificates-note{font:10px/1.6 var(--english);color:#738c78;margin:10px 0 0}
+html[data-theme=dark] .my-certificates{background:#1d3328;border-color:#48624a}
+html[data-theme=dark] .my-certificates-head strong{color:#e2f2df}
+html[data-theme=dark] .my-certificates-head span,html[data-theme=dark] .my-certificates-head small,html[data-theme=dark] .my-certificates-note{color:#bad1bb}
+html[data-theme=dark] .my-certificate{background:#20382c;border-color:#3a5142}
+html[data-theme=dark] .my-certificate-info strong{color:#e3ede4}
+html[data-theme=dark] .my-certificate-info small,html[data-theme=dark] .my-certificate-info code{color:#a8bda9}
+
+/* Intermediate path certificate rows (advanced page) */
+.intermediate-certificates{margin:34px 0 0;padding:22px;border:1px solid #48624a1f;border-radius:10px;background:#f2f7ec}
+.intermediate-certificates-head h2{font:800 20px var(--english);color:#254b39;margin:6px 0 10px}
+.intermediate-certificates-head p{font:12px/1.7 var(--english);color:#40574a;max-width:720px;margin:0}
+.intermediate-certificates-form{margin:14px 0}
+.intermediate-certificates-form label{font:700 11px var(--english);color:#294b36}
+.intermediate-certificates-form input{display:block;margin-top:6px;min-height:44px;min-width:min(320px,100%);padding:10px 12px;border:1px solid #9db89a;border-radius:5px;font:13px var(--english)}
+.intermediate-certificate-rows{display:grid;gap:10px}
+.intermediate-certificate-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dfe8d6;border-left:4px solid var(--cert-accent,#356d48);border-radius:6px;padding:10px 12px}
+.intermediate-certificate-row .cert-chip-seal{border-color:var(--cert-accent,#356d48);color:var(--cert-accent,#356d48)}
+.intermediate-certificate-info{min-width:0}
+.intermediate-certificate-info strong{display:block;font:700 12px var(--english);color:#254b39}
+.intermediate-certificate-info small{display:block;font:10px/1.6 var(--english);color:#5f7264;margin-top:2px}
+.intermediate-create-cert{margin-left:auto;flex-shrink:0;background:#294b36;color:#eaf6e4;border:0;border-radius:5px;padding:11px 14px;font:700 11px var(--english);cursor:pointer}
+.intermediate-create-cert:disabled{opacity:.45;cursor:not-allowed}
+.intermediate-certificate-note{font:11px/1.7 var(--english);color:#40574a;min-height:18px;margin:12px 0 0}

@@ -13,6 +13,7 @@ class FakeFormData { get(key) { return fakeAnswers[Number(key.replace('question'
 const context = {document:{getElementById:el,querySelectorAll:()=>filters,createTreeWalker:()=>({nextNode(){return false}}),createElement:()=>({textContent:'',className:''}),createTextNode:text=>({textContent:text})},localStorage:{getItem(key){return store.has(key) ? store.get(key) : null},setItem(key,value){store.set(key,value)},removeItem(key){store.delete(key)}},window:{print(){printed=true},confirm(){return true},alert(){},location:{search:''}},URL,URLSearchParams,FormData:FakeFormData,crypto:{getRandomValues(a){a.fill(12);return a}},Intl,Date,console,setTimeout,clearTimeout};
 vm.createContext(context);
 vm.runInContext(fs.readFileSync('course-details.js','utf8'), context);
+vm.runInContext(fs.readFileSync('certificate-themes.js','utf8'), context);
 vm.runInContext(fs.readFileSync('quizzes.js','utf8'), context);
 vm.runInContext(fs.readFileSync('projects.js','utf8'), context);
 vm.runInContext(fs.readFileSync('challenges.js','utf8'), context);
@@ -192,8 +193,11 @@ assert(el('dialogContent').innerHTML.includes('id="certificateForm"'));
 vm.runInContext("printCertificate('<Student>', currentCourse)",context);
 assert(printed);
 assert(!el('printArea').innerHTML.includes('<Student>'));
-assert(vm.runInContext("textSlots.includes('<Student>')", context));
+assert(el('printArea').innerHTML.includes('&lt;Student&gt;')); // user text is escaped, not interpolated raw
 assert(el('printArea').innerHTML.includes('Sayan Mahata'));
+assert(el('printArea').innerHTML.includes('cert-seal'));
+assert(el('printArea').innerHTML.includes('BEGINNER COURSE'));
+assert(el('printArea').innerHTML.includes('--cert-accent:#2b5b84'));
 assert(el('printArea').innerHTML.includes('This checks the ID format only. Certificates are self-reported and not independently verified.'));
 assert.equal(JSON.parse(store.get('sayanox-certificates-v1'))[0].id, 'SU-' + '0C'.repeat(16));
 // Certificate creation also requires the knowledge-check pass mark (70%) and the guided-project checklist.
@@ -213,6 +217,16 @@ for (let i = 0; i < tsProjectTasks; i++) {
 }
 vm.runInContext("currentView = 'certificate'; renderDialog();", context);
 assert(el('dialogContent').innerHTML.includes('id="certificateForm"'));
+// Per-course certificate identity (27 unique themes, honest template)
+assert.equal(vm.runInContext('courses.every(c => certificateThemes[c.id])', context), true);
+assert.equal(vm.runInContext('Object.keys(certificateThemes).length', context), 27);
+assert.equal(vm.runInContext('Object.values(certificateThemes).every(t => /^#[0-9a-f]{6}$/i.test(t.accent) && /^[A-Z0-9]{1,4}$/.test(t.monogram) && typeof t.tagline === "string" && t.tagline.length > 5 && t.tagline.length <= 80)', context), true);
+assert.equal(vm.runInContext('new Set(Object.values(certificateThemes).map(t => t.monogram)).size', context), 27);
+assert.equal(vm.runInContext('certificateTheme({id:"python"}).level', context), 'BEGINNER COURSE');
+assert.equal(vm.runInContext('certificateTheme({id:"quantum"}).level', context), 'EXPANSION COURSE');
+assert.equal(vm.runInContext('certificateTheme({id:"unknown-course"}).monogram', context), 'SX');
+assert(el('dialogContent').innerHTML.includes('cert-course-chip'));
+
 // Backup validates known keys and restores only application-owned data.
 store.set('unrelated-app-key','keep');
 const backup = vm.runInContext('collectBackup()', context);
@@ -421,7 +435,43 @@ assert(!fs.readFileSync('runner-worker.js','utf8').includes('cdnjs.cloudflare.co
   const cssReq = {method:'GET', url:'https://site.example/styles.css'};
   const ev3 = {request:cssReq, respondWith(p){this.p=p;}};
   swHandlers.fetch(ev3); await ev3.p; assert.equal(networkCalls,2); assert(!runtimeCache.has(cssReq.url));
-  console.log('Smoke tests passed: classroom, projects, notes, quiz, backup validation, certificate and JS runner.');
+  // Homepage certificate gallery: render, reprint (reuses stored ID), remove
+store.set('sayanox-certificates-v1', JSON.stringify([{id:'SU-'+'1'.repeat(32), name:'Ada Lovelace', course:'Python Basics', date:'2026-12-01T10:00:00.000Z'}]));
+store.set('sayanox-advanced-certificates-v1', JSON.stringify([{id:'SU-'+'2'.repeat(32), name:'Ada Lovelace', path:'practical-ai', pathTitle:'Practical Machine Learning & Local LLMs', date:'2026-12-02T10:00:00.000Z'}]));
+vm.runInContext('renderMyCertificates()', context);
+const galleryHtml = el('myCertificates').innerHTML;
+assert(galleryHtml.includes('Python Basics'));
+assert(galleryHtml.includes('Practical Machine Learning &amp; Local LLMs')); // escaped
+assert(galleryHtml.includes('SU-'+'1'.repeat(32)));
+assert(galleryHtml.includes('SU-'+'2'.repeat(32)));
+assert(galleryHtml.includes('data-reprint-cert="b-0"'));
+assert(galleryHtml.includes('data-reprint-cert="i-0"'));
+printed = false;
+el('myCertificates').onclick({target:{closest(sel){ return sel === '[data-reprint-cert]' ? {dataset:{reprintCert:'b-0'}} : (sel === '[data-remove-cert]' ? null : null); }}});
+assert(printed);
+assert(el('printArea').innerHTML.includes('SU-'+'1'.repeat(32))); // reprint reuses the stored ID
+assert(!el('printArea').innerHTML.includes('SU-'+'2'.repeat(32)));
+printed = false;
+el('myCertificates').onclick({target:{closest(sel){ return sel === '[data-reprint-cert]' ? {dataset:{reprintCert:'i-0'}} : null; }}});
+assert(printed);
+assert(el('printArea').innerHTML.includes('Practical Machine Learning &amp; Local LLMs'));
+assert(el('printArea').innerHTML.includes('INTERMEDIATE PATH'));
+// removal splices the record out of storage (the mock window.confirm returns true)
+el('myCertificates').onclick({target:{closest(sel){ return sel === '[data-remove-cert]' ? {dataset:{removeCert:'i-0'}} : null; }}});
+assert.equal(JSON.parse(store.get('sayanox-advanced-certificates-v1')).length, 0);
+assert(el('myCertificates').innerHTML.includes('SU-'+'1'.repeat(32)));
+// backup round-trips both certificate keys
+store.set('sayanox-advanced-certificates-v1', JSON.stringify([{id:'SU-'+'3'.repeat(32), name:'Ada Lovelace', path:'rust-intermediate', pathTitle:'Rust Intermediate', date:'2026-12-03T10:00:00.000Z'}]));
+const certBackup = vm.runInContext('collectBackup()', context);
+assert(JSON.parse(certBackup.data['sayanox-advanced-certificates-v1'])[0].path === 'rust-intermediate');
+assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-certificates-v1':'[{"id":"not-an-id","name":"N","path":"rust-intermediate","pathTitle":"T","date":"2026-12-03T10:00:00.000Z"}]'}})`,context), /Invalid intermediate certificates/);
+assert.throws(() => vm.runInContext(`validateBackup({format:backupFormat,version:backupVersion,data:{'sayanox-advanced-certificates-v1':'[{"id":"SU-${'A'.repeat(32)}","name":"N","path":"not-a-path","pathTitle":"T","date":"2026-12-03T10:00:00.000Z"}]'}})`,context), /Invalid intermediate certificates/);
+// empty gallery hides itself
+store.set('sayanox-certificates-v1','[]'); store.set('sayanox-advanced-certificates-v1','[]');
+vm.runInContext('renderMyCertificates()', context);
+assert(el('myCertificates').hidden);
+
+console.log('Smoke tests passed: classroom, projects, notes, quiz, backup validation, certificate and JS runner.');
 })().catch(e => {console.error(e); process.exitCode=1;});
 // PWA install UX, accessibility preferences and reduced-motion celebration.
 const manifestA11y = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
@@ -447,4 +497,4 @@ for (const page of ['index.html','courses.html','about/index.html','advanced/ind
   const prefix = page.includes('/') ? '../' : '';
   assert(fs.readFileSync(page,'utf8').includes(`<script src="${prefix}a11y.js"></script>`), `${page} applies accessibility preferences`);
 }
-assert(swSrc.includes('sayanox-static-v21') && swSrc.includes("'a11y.js'") && swSrc.includes('assets/icon-192.png') && swSrc.includes('assets/icon-512.png'), 'service worker precaches the new assets at v21');
+assert(swSrc.includes('sayanox-static-v23') && swSrc.includes("'a11y.js'") && swSrc.includes('assets/icon-192.png') && swSrc.includes('assets/icon-512.png'), 'service worker precaches the new assets at v23');

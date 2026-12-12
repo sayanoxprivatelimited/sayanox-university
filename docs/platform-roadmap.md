@@ -72,6 +72,20 @@ placeholder buttons or promises of accreditation.
   focused practice including exercises, on top of the guided project; expansion
   courses (3–4 lessons) estimate ~200–280 minutes each. Completion remains
   self-reported and unverifiable.
+- Every course now ships a distinct certificate identity (accent colour,
+  monogram seal, Beginner/Expansion level tag and a one-line tagline), rendered
+  by one data-driven template (`certificateTheme` in `course-details.js`) used by
+  both the on-screen certificate view and the printable certificate. Backup
+  format is unchanged and the ID format (`SU-` + 32 hex chars) is unchanged.
+- Intermediate paths now issue their own local, self-reported certificates
+  (all lessons + at least 70% on the path's practice knowledge check + the
+  guided project checklist), each with a distinct identity (monogram seal,
+  accent, tagline). The homepage shows a "Your certificates" gallery of every
+  local certificate record created on the device — beginner, expansion and
+  intermediate — with reprint (same stored ID, never a fresh one) and local
+  removal. Records travel in backups under `sayanox-certificates-v1` and
+  `sayanox-advanced-certificates-v1` with format validation. Removing a record
+  does not revoke anything; certificates remain unverifiable keepsakes.
 - The guided project is now a compulsory gate for the course certificate:
   the learner must check off every project step (self-attested, stored in this
   browser) in addition to all lessons and a 70% quiz pass. The certificate view

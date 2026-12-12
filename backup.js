@@ -4,7 +4,7 @@ const backupVersion = 1;
 const backupMaxBytes = 8 * 1024 * 1024;
 
 function backupKeys() {
-  const keys = ['sayanox-progress-v1', 'sayanox-quiz-scores', 'sayanox-bookmarks', 'sayanox-last-course', 'sayanox-certificates-v1', 'sayanox-study-v1', 'sayanox-lesson-language', 'sayanox-weekly-goal', 'sayanox-editor-font-size', 'sayanox-editor-wrap', 'sayanox-advanced-progress-v1', 'sayanox-advanced-projects-v1', 'sayanox-advanced-scores-v1', 'sayanox-advanced-last-v1', 'sayanox-advanced-portfolio-v1'];
+  const keys = ['sayanox-progress-v1', 'sayanox-quiz-scores', 'sayanox-bookmarks', 'sayanox-last-course', 'sayanox-certificates-v1', 'sayanox-study-v1', 'sayanox-lesson-language', 'sayanox-weekly-goal', 'sayanox-editor-font-size', 'sayanox-editor-wrap', 'sayanox-advanced-progress-v1', 'sayanox-advanced-projects-v1', 'sayanox-advanced-scores-v1', 'sayanox-advanced-last-v1', 'sayanox-advanced-portfolio-v1', 'sayanox-advanced-certificates-v1'];
   for (const course of courses) {
     keys.push(`sayanox-project-${course.id}`);
     if (codeChallenges[course.id]) codeChallenges[course.id].forEach((_, index) => keys.push(challengeKey(course, index)));
@@ -45,6 +45,10 @@ function validateBackup(backup) {
     if (key === 'sayanox-advanced-last-v1') {
       const data = parseBackupValue(value, 'intermediate resume location');
       if (!validObject(data) || Object.keys(data).length !== 2 || typeof data.course !== 'string' || !Object.hasOwn(advancedCatalog, data.course) || !Number.isInteger(data.index) || data.index < 0 || data.index >= advancedCatalog[data.course].lessons) throw new Error('Invalid intermediate resume location.');
+    }
+    if (key === 'sayanox-advanced-certificates-v1') {
+      const data = parseBackupValue(value, 'intermediate certificates');
+      if (!Array.isArray(data) || data.length > 1000 || data.some(record => !validObject(record) || !/^SU-[0-9A-F]{32}$/.test(record.id) || typeof record.name !== 'string' || record.name.length > 80 || typeof record.path !== 'string' || !Object.hasOwn(advancedCatalog, record.path) || typeof record.pathTitle !== 'string' || record.pathTitle.length > 120 || typeof record.date !== 'string' || !Number.isFinite(Date.parse(record.date)))) throw new Error('Invalid intermediate certificates.');
     }
     if (key === 'sayanox-advanced-portfolio-v1') {
       const data = parseBackupValue(value, 'intermediate project links');
@@ -121,6 +125,7 @@ function restoreBackup(data) {
   if (typeof loadStudyData === 'function') loadStudyData();
   if (typeof loadWeeklyGoal === 'function') loadWeeklyGoal();
   renderCourses();
+  if (typeof renderMyCertificates === 'function') renderMyCertificates();
 }
 const backupStatus = document.getElementById('backupStatus');
 document.getElementById('exportData').addEventListener('click', () => {

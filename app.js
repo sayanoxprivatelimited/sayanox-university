@@ -334,6 +334,44 @@ function setupReadingProgress() {
   disposeReadingProgress = () => { for (const container of containers) container.removeEventListener('scroll', update); window.removeEventListener('resize', update); disposeReadingProgress = () => {}; };
   update();
 }
+
+function certificateRecords() { try { const data = JSON.parse(localStorage.getItem('sayanox-certificates-v1') || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
+function intermediateCertificateRecords() { try { const data = JSON.parse(localStorage.getItem('sayanox-advanced-certificates-v1') || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
+function galleryDate(iso) { const date = new Date(iso); return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric'}).format(date) : 'Date unavailable'; }
+function renderMyCertificates() {
+  const panel = document.getElementById('myCertificates');
+  if (!panel) return;
+  const beginner = certificateRecords(), intermediate = intermediateCertificateRecords();
+  if (!beginner.length && !intermediate.length) { panel.hidden = true; panel.innerHTML = ''; return; }
+  const esc = value => escapeCertificateText(value);
+  const cardsFor = (records, kind) => records.map((record, index) => {
+    const title = kind === 'beginner' ? record.course : record.pathTitle;
+    const theme = kind === 'beginner' ? certificateTheme({id: (courses.find(course => course.title === record.course) || {id: ''}).id}) : intermediateCertificateTheme(record.path);
+    const label = kind === 'beginner' ? (theme.level === 'BEGINNER COURSE' ? 'Beginner' : 'Expansion') : 'Intermediate';
+    return `<article class="my-certificate" style="--cert-accent:${esc(theme.accent)}"><span class="cert-chip-seal my-certificate-seal" aria-hidden="true">${esc(theme.monogram)}</span><span class="my-certificate-info"><strong>${esc(title)}</strong><small>${label} certificate · ${esc(galleryDate(record.date))}</small><code>${esc(record.id)}</code></span><span class="my-certificate-actions"><button type="button" data-reprint-cert="${kind[0]}-${index}">Print</button><button type="button" class="my-certificate-remove" data-remove-cert="${kind[0]}-${index}">Remove</button></span></article>`;
+  }).join('');
+  panel.hidden = false;
+  panel.innerHTML = `<div class="my-certificates-head"><div><span id="myCertificatesHeading">YOUR CERTIFICATES</span><strong>Certificates you created on this device</strong></div><small>Self-reported keepsakes, not verified credentials</small></div><div class="my-certificates-grid">${cardsFor(beginner, 'beginner')}${cardsFor(intermediate, 'intermediate')}</div><p class="my-certificates-note">Removing a certificate only deletes this local record; it does not revoke anything. Certificates are self-reported and not independently verified.</p>`;
+}
+function reprintCertificate(kind, index) {
+  const records = kind === 'beginner' ? certificateRecords() : intermediateCertificateRecords();
+  const record = records[index]; if (!record) return;
+  let theme, title;
+  if (kind === 'beginner') { const course = courses.find(course => course.title === record.course); theme = certificateTheme({id: course ? course.id : ''}); title = record.course; }
+  else { theme = intermediateCertificateTheme(record.path); title = record.pathTitle; }
+  const printArea = document.getElementById('printArea');
+  if (printArea) printArea.innerHTML = certificatePrintHtml({name: record.name, title, dateIso: record.date, id: record.id, theme});
+  window.print();
+}
+function removeCertificate(kind, index) {
+  const key = kind === 'beginner' ? 'sayanox-certificates-v1' : 'sayanox-advanced-certificates-v1';
+  const records = kind === 'beginner' ? certificateRecords() : intermediateCertificateRecords();
+  if (!records[index]) return;
+  if (!window.confirm('Remove this certificate record from this browser? This cannot be undone.')) return;
+  records.splice(index, 1);
+  writeStored(key, JSON.stringify(records));
+  renderMyCertificates();
+}
 function renderSavedLessons() {
   resetTextSlots();
   const panel = document.getElementById('savedLessons');
@@ -367,6 +405,7 @@ function renderCourses() {
   renderDashboard();
   if (typeof renderStudyDashboard === 'function') renderStudyDashboard();
   renderSavedLessons();
+  if (typeof renderMyCertificates === 'function') renderMyCertificates();
   resetTextSlots();
   grid.innerHTML = filtered.map(c => `<article class="course-card"><button class="card-button" data-course="${slotText(c.id)}"><div class="card-art ${slotText(c.art)}"><span class="card-art-label">SAYANOX / LEARN</span><span class="card-art-icon">${slotText(c.icon)}</span><span class="card-orbit">✳ &nbsp; 100% FREE</span></div><div class="card-content"><div class="card-tags"><span class="tag">${slotText(c.categoryLabel)}</span><span>BEGINNER</span></div><h3>${slotText(c.title)}</h3><p>${slotText(c.description)}</p><div class="card-meta"><span>▤ &nbsp; ${c.lessons.length} lessons</span><span>✳ &nbsp; Free certificate</span><span>${doneFor(c).length ? `${doneFor(c).length}/${c.lessons.length} complete` : 'Start course ↗'}</span></div></div></button></article>`).join('');
   hydrateTextSlots(grid);
@@ -429,7 +468,9 @@ function renderDialog() {
     const quizRequirement = quizPassed(c) ? '' : `<p>◇ &nbsp; Score at least ${passMark} / ${quizTotal} (70%) on the knowledge check. ${best !== null ? `Your best score so far: ${best} / ${quizTotal}.` : 'You have not attempted it yet.'}</p>`;
     const projectFinishedCount = projectDone(c).length, projectTaskTotal = courseProjects[c.id]?.tasks.length ?? 0;
     const projectRequirement = projectComplete(c) ? '' : `<p>▧ &nbsp; Check off all ${projectTaskTotal} guided project steps (${projectFinishedCount}/${projectTaskTotal} done).</p>`;
-    content = `<div class="course-kicker">CELEBRATE YOUR PROGRESS</div><h1>Your certificate</h1><p class="course-lead">Your effort deserves to be celebrated. Complete every lesson, pass the knowledge check (70%+) and finish the guided project checklist to create a personalized certificate of completion.</p><div class="certificate-form course-certificate"><h3>✳ &nbsp; Certificate of completion</h3>${certificateReady(c) ? `<p>Congratulations! You finished every lesson, passed the knowledge check and completed the guided project checklist. Enter the name you want to appear on your certificate.</p><form id="certificateForm"><div class="form-row"><input name="studentName" maxlength="80" required placeholder="Your full name" aria-label="Your full name for the certificate"><button class="button button-dark" type="submit">Create certificate ↗</button></div></form><p class="form-note">Choose “Save as PDF” in your print dialog. This is a self-reported completion keepsake, not an independently verified or accredited credential.</p>` : `<p>Three steps unlock your certificate. Your progress is stored in this browser.</p>${lessonRequirement}${quizRequirement}${projectRequirement}<div class="form-row">${completed ? '' : `<button class="secondary-button" data-view="lesson" data-lesson="${currentLesson}">Continue learning →</button>`}${quizPassed(c) ? '' : '<button class="secondary-button" data-view="quiz">Take the knowledge check →</button>'}${projectComplete(c) ? '' : '<button class="secondary-button" data-view="project">Open the guided project →</button>'}</div>`}</div>`;
+    const certTheme = certificateTheme(c);
+    const certChip = `<div class="cert-course-chip" style="--cert-accent:${certTheme.accent}"><span class="cert-chip-seal" aria-hidden="true">${certTheme.monogram}</span><span class="cert-chip-text"><strong>${slotText(c.title)}</strong><small>${certTheme.level === 'BEGINNER COURSE' ? 'Beginner course' : 'Expansion course'} · ${slotText(certTheme.tagline)}</small></span></div>`;
+    content = `<div class="course-kicker">CELEBRATE YOUR PROGRESS</div><h1>Your certificate</h1>${certChip}<p class="course-lead">Your effort deserves to be celebrated. Complete every lesson, pass the knowledge check (70%+) and finish the guided project checklist to create a personalized certificate of completion.</p><div class="certificate-form course-certificate"><h3>✳ &nbsp; Certificate of completion</h3>${certificateReady(c) ? `<p>Congratulations! You finished every lesson, passed the knowledge check and completed the guided project checklist. Enter the name you want to appear on your certificate.</p><form id="certificateForm"><div class="form-row"><input name="studentName" maxlength="80" required placeholder="Your full name" aria-label="Your full name for the certificate"><button class="button button-dark" type="submit">Create certificate ↗</button></div></form><p class="form-note">Choose “Save as PDF” in your print dialog. This is a self-reported completion keepsake, not an independently verified or accredited credential.</p>` : `<p>Three steps unlock your certificate. Your progress is stored in this browser.</p>${lessonRequirement}${quizRequirement}${projectRequirement}<div class="form-row">${completed ? '' : `<button class="secondary-button" data-view="lesson" data-lesson="${currentLesson}">Continue learning →</button>`}${quizPassed(c) ? '' : '<button class="secondary-button" data-view="quiz">Take the knowledge check →</button>'}${projectComplete(c) ? '' : '<button class="secondary-button" data-view="project">Open the guided project →</button>'}</div>`}</div>`;
   } else {
     content = `<div data-reading-content><div class="lesson-heading-row"><div class="course-kicker">LESSON ${String(currentLesson + 1).padStart(2, '0')} / ${String(c.lessons.length).padStart(2, '0')}</div><button class="bookmark-button" data-action="bookmark" aria-pressed="${Boolean(bookmarks[lessonKey('bookmark')])}">${bookmarks[lessonKey('bookmark')] ? '★ Saved' : '☆ Save lesson'}</button></div><h1>${slotText(title)}</h1><p class="lesson-meta">Beginner · About ${estimateLabel(lessonMinutes(c.id, currentLesson))} with practice</p><div class="reading-progress"><label for="readingProgress">Reading progress</label><progress id="readingProgress" max="100" value="0" aria-label="Reading progress"></progress></div><p class="course-lead">${slotText(lesson.text)}</p>${extra ? `<section class="lesson-summary"><h2>Lesson summary</h2><label for="summaryLanguage">Summary language</label><select id="summaryLanguage"><option value="en" ${lessonLanguage === 'en' ? 'selected' : ''}>English</option><option value="bn" lang="bn" ${lessonLanguage === 'bn' ? 'selected' : ''}>বাংলা</option><option value="hi" lang="hi" ${lessonLanguage === 'hi' ? 'selected' : ''}>हिन्दी</option></select><p id="summaryLanguageStatus" class="summary-note" role="status">Only the summary is translated; the full lesson remains in English.</p><p id="lessonSummary" lang="${lessonLanguage}">${slotText(extra.summaries[lessonLanguage])}</p></section>` : ''}${lesson.details?.length ? `<section class="lesson-depth"><h2>Understanding this concept</h2>${lesson.details.map(paragraph => `<p>${slotText(paragraph)}</p>`).join('')}</section>` : ''}${material ? `<section class="lesson-depth lesson-material"><h2>Go deeper</h2>${material.sections.map(s => `<h3>${slotText(s.h)}</h3><p>${slotText(s.body)}</p>`).join('')}<h3>Practice exercises</h3><p>Work these in the editor below or on your computer. They are not graded; they are how the hour turns into skill.</p><ol>${material.exercises.map(item => `<li>${slotText(item)}</li>`).join('')}</ol></section>` : ''}<section class="learn-panel"><div class="section-line"><h2>Example</h2><span>READ &amp; EXPLORE</span></div><p>Read through this example, then edit it in the practice workspace.</p><pre tabindex="0" aria-label="Example code"><code id="lessonExample">${slotText(lesson.code)}</code></pre><button class="secondary-button" type="button" data-action="copy-example">Copy example</button><span id="exampleCopyStatus" role="status" aria-live="polite"></span></section>${lesson.guide ? `<section class="chapter-walkthrough"><h2>Learn step by step</h2><p><strong>Learning goal:</strong> ${slotText(lesson.guide.goal)}</p><p lang="bn"><strong>বাংলা সারাংশ:</strong> ${slotText(lesson.guide.bn)}</p><ol>${lesson.guide.steps.map(step => `<li>${slotText(step)}</li>`).join('')}</ol><p><strong>Expected result:</strong> ${slotText(lesson.guide.result)}</p><p><strong>Common mistake:</strong> ${slotText(lesson.guide.mistake)}</p><p><strong>Check your understanding:</strong> ${slotText(lesson.guide.question)}</p><details><summary>Show the answer</summary><p>${slotText(lesson.guide.answer)}</p></details><p class="summary-note">The Bengali text is a short supporting summary; the full lesson is in English.</p></section>` : ''}${extra ? `<section class="guided-steps"><h2>Learn step by step</h2><ol>${extra.steps.map(step => `<li>${slotText(step)}</li>`).join('')}</ol><p><strong>Tip:</strong> ${slotText(extra.tip)}</p></section><section class="lesson-check"><h2>Quick understanding check</h2><p>This optional check is practice only; it does not affect completion or certificates.</p><form id="lessonCheckForm"><fieldset><legend>${slotText(extra.check.question)}</legend>${extra.check.options.map((option, i) => `<label><input type="radio" name="answer" value="${i}" required> <span>${slotText(option)}</span></label>`).join('')}</fieldset><button class="secondary-button" type="submit">Check answer</button></form><p id="lessonCheckResult" role="status" aria-live="polite"></p></section>` : ''}<section class="challenge-panel"><div class="challenge-icon">✦</div><div><span>YOUR TURN</span><h2>Practice challenge</h2><p>${slotText(lesson.practice)}</p></div></section><section class="notes-panel"><div><h2>My lesson notes</h2><span id="notesStatus" aria-live="polite">Stored on this device when available</span></div><label class="sr-only" for="lessonNotes">Notes for this lesson</label><textarea id="lessonNotes" maxlength="20000" placeholder="Write down what you learned, questions, or ideas to revisit…"></textarea><p>Your notes are private to this browser and may be lost if site data is cleared.</p><button class="secondary-button" type="button" data-action="download-notes">Download lesson &amp; notes (.md)</button></section><div class="lesson-actions"><button class="secondary-button" data-action="previous" ${currentLesson === 0 ? 'disabled' : ''}>← Previous</button><button class="button button-dark" data-action="complete">${done.includes(currentLesson) ? 'Completed ✓' : 'Mark as complete ✓'}</button><button class="secondary-button" data-action="next" ${currentLesson === c.lessons.length-1 ? 'disabled' : ''}>Next lesson →</button></div><p class="completion-note">Mark a lesson complete after reading and practicing. Completion is self-reported.</p></div>`;
   }
@@ -484,10 +525,10 @@ function printCertificate(name, course) {
   try { certificates = JSON.parse(localStorage.getItem('sayanox-certificates-v1') || '[]'); if (!Array.isArray(certificates)) throw new Error('Invalid certificate data'); } catch { window.alert('Certificate storage is unavailable.'); return; }
   certificates.push({id, name, course: course.title, date: new Date().toISOString()});
   if (!writeStored('sayanox-certificates-v1', JSON.stringify(certificates))) { window.alert('Could not save the certificate ID in this browser.'); return; }
+  if (typeof renderMyCertificates === 'function') renderMyCertificates();
   resetTextSlots();
-  const date = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'long',year:'numeric'}).format(new Date());
-  document.getElementById('printArea').innerHTML = `<div class="print-certificate"><div class="print-brand">✳ &nbsp; SAYANOX UNIVERSITY</div><h1>Certificate of Completion</h1><h2>Celebrating your learning journey</h2><p>This certificate is proudly presented to</p><div class="print-name">${slotText(name)}</div><p>for completing the self-paced course</p><h2>${slotText(course.title)}</h2><p>Completed on ${date}</p><p>Certificate ID: ${slotText(id)}</p><p><small>This checks the ID format only. Certificates are self-reported and not independently verified.</small></p><div class="print-signatures"><div>${slotText(name)}<small>STUDENT</small></div><div>Sayan Mahata<small>OWNER, SAYANOX</small></div></div></div>`;
-  hydrateTextSlots(document.getElementById('printArea'));
+  const printArea = document.getElementById('printArea');
+  if (printArea) printArea.innerHTML = certificatePrintHtml({name, title: course.title, dateIso: new Date().toISOString(), id, theme: certificateTheme(course)});
   window.print();
   const celebration = document.getElementById('certificateCelebration');
   if (celebration) { const slot = document.getElementById('celebrationCourse'); if (slot) slot.textContent = `${course.title} is ready. Choose “Save as PDF” in the print dialog to keep a copy.`; celebration.hidden = false; }
@@ -608,6 +649,13 @@ dialogContent.addEventListener('submit', e => {
   if (certificateReady(currentCourse)) printCertificate(name, currentCourse);
 });
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+const myCertificatesPanel = document.getElementById('myCertificates');
+if (myCertificatesPanel) myCertificatesPanel.addEventListener('click', e => {
+  const reprint = e.target.closest('[data-reprint-cert]');
+  if (reprint) { const [kind, index] = reprint.dataset.reprintCert.split('-'); reprintCertificate(kind === 'b' ? 'beginner' : 'intermediate', Number(index)); return; }
+  const remove = e.target.closest('[data-remove-cert]');
+  if (remove) { const [kind, index] = remove.dataset.removeCert.split('-'); removeCertificate(kind === 'b' ? 'beginner' : 'intermediate', Number(index)); }
+});
 const menu = document.getElementById('menuToggle');
 menu.addEventListener('click', () => { const open = document.getElementById('navLinks').classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
 document.getElementById('navLinks').addEventListener('click', e => { if (e.target.closest('a')) { document.getElementById('navLinks').classList.remove('open'); menu.setAttribute('aria-expanded','false'); } });

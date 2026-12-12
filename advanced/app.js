@@ -98,6 +98,79 @@
       displayLink(form); result.textContent = url ? 'Project link saved locally.' : 'Project link removed.';
     });
   }
+  const certificatesKey = 'sayanox-advanced-certificates-v1';
+  const certificateRows = [...document.querySelectorAll('[data-cert-path]')];
+  const certificateForm = document.getElementById('advancedCertificateForm');
+  const certificateStatus = document.getElementById('advancedCertificateStatus');
+  const nameInput = certificateForm ? certificateForm.querySelector('input[name="studentName"]') : null;
+  function intermediateRecords() {
+    try { const data = JSON.parse(localStorage.getItem(certificatesKey) || '[]'); return Array.isArray(data) ? data : []; }
+    catch { return []; }
+  }
+  function pathGate(card) {
+    const boxes = [...card.querySelectorAll('[data-complete]')];
+    const tasks = [...card.querySelectorAll('[data-project]')];
+    const quiz = card.querySelector('[data-quiz]');
+    const quizCount = quiz.querySelectorAll('fieldset').length;
+    const gate = {
+      lessonsDone: boxes.filter(box => box.checked).length,
+      lessonsTotal: boxes.length,
+      projectDone: tasks.filter(task => task.checked).length,
+      projectTotal: tasks.length,
+      quizScore: savedScores[card.dataset.course],
+      quizCount
+    };
+    gate.ready = intermediateCertificateReady(gate);
+    return gate;
+  }
+  function renderCertificateRows() {
+    if (!certificateRows.length) return;
+    const records = intermediateRecords();
+    for (const row of certificateRows) {
+      const card = cards.find(item => item.dataset.course === row.dataset.certPath);
+      if (!card) continue;
+      const theme = intermediateCertificateTheme(row.dataset.certPath);
+      const seal = row.querySelector('.cert-chip-seal');
+      seal.textContent = theme.monogram;
+      seal.style.setProperty('--cert-accent', theme.accent);
+      const gate = pathGate(card);
+      row.querySelector('[data-cert-status]').textContent = gate.ready
+        ? 'Ready to create'
+        : `Lessons ${gate.lessonsDone}/${gate.lessonsTotal} · Quiz ${Number.isInteger(gate.quizScore) ? `${gate.quizScore}/${gate.quizCount}` : 'not attempted'} · Project ${gate.projectDone}/${gate.projectTotal}`;
+      const created = records.filter(record => record.path === row.dataset.certPath).length;
+      const button = row.querySelector('[data-create-cert]');
+      button.disabled = !gate.ready;
+      button.textContent = created ? 'Create another certificate' : 'Create certificate';
+    }
+  }
+  if (certificateForm && certificateRows.length) {
+    certificateForm.addEventListener('submit', event => event.preventDefault());
+    for (const row of certificateRows) {
+      row.querySelector('[data-create-cert]').addEventListener('click', () => {
+        const pathId = row.dataset.certPath;
+        const card = cards.find(item => item.dataset.course === pathId);
+        const pathTitle = row.querySelector('strong') ? row.querySelector('strong').textContent.trim() : pathId;
+        const name = (nameInput && nameInput.value || '').trim();
+        if (!name) { certificateStatus.textContent = 'Enter your name before creating a certificate.'; if (nameInput) nameInput.focus(); return; }
+        const gate = pathGate(card);
+        if (!gate.ready) { certificateStatus.textContent = 'Finish every lesson, score at least 70% on the practice knowledge check and complete the guided project checklist first.'; return; }
+        if (!globalThis.crypto || !globalThis.crypto.getRandomValues) { certificateStatus.textContent = 'Secure random ID generation is unavailable.'; return; }
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        const id = 'SU-' + [...bytes].map(n => n.toString(16).padStart(2, '0')).join('').toUpperCase();
+        const record = {id, name, path: pathId, pathTitle, date: new Date().toISOString()};
+        const records = intermediateRecords(); records.push(record);
+        try { localStorage.setItem(certificatesKey, JSON.stringify(records)); }
+        catch { certificateStatus.textContent = 'Could not save the certificate in this browser.'; return; }
+        const printArea = document.getElementById('printArea');
+        if (printArea) printArea.innerHTML = certificatePrintHtml({name, title: pathTitle, dateIso: record.date, id, theme: intermediateCertificateTheme(pathId)});
+        window.print();
+        certificateStatus.textContent = `Certificate created for ${pathTitle}. Choose “Save as PDF” in the print dialog to keep a copy. It is a self-reported keepsake, not a verified credential.`;
+        renderCertificateRows();
+      });
+    }
+  }
+  function updateCertificates() { renderCertificateRows(); }
   function update() {
     for (const card of cards) {
       const group = [...card.querySelectorAll('[data-complete]')];
@@ -109,6 +182,7 @@
       summary.hidden = false;
     }
     progress.textContent = `${boxes.filter(box => box.checked).length} / ${boxes.length} lessons completed · self-reported`;
+    renderCertificateRows();
   }
   for (const box of boxes) box.addEventListener('change', () => { save(keys.lessons, selections(boxes, 'complete')); update(); });
   for (const box of projects) box.addEventListener('change', () => { save(keys.projects, selections(projects, 'project')); update(); });
@@ -147,4 +221,5 @@
   });
   window.addEventListener('pagehide', stop);
   update();
+  renderCertificateRows();
 })();
