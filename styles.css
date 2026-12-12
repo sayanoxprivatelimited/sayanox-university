@@ -591,3 +591,67 @@ html[data-theme=dark] .site-header {
 .daily-card code { background: rgba(255,255,255,0.12); padding: 2px 6px; border-radius: 4px; color: var(--lime); }
 .daily-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 .daily-feedback { margin-top: 14px; font-weight: 700; color: var(--lime) !important; min-height: 1.4em; }
+
+/* Accessibility preferences (a11y.js + study dashboard toggles) and reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) { scroll-behavior: auto; }
+  html:not([data-motion="full"]) *, html:not([data-motion="full"]) *::before, html:not([data-motion="full"]) *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+html[data-motion="reduced"] { scroll-behavior: auto; }
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+html[data-contrast="high"] { --ink: #040c08; --muted: #39473e; --line: #879b88; --paper: #ffffff; --lime: #b0e13a; }
+html[data-contrast="high"] a, html[data-contrast="high"] .inline-link, html[data-contrast="high"] .course-footnote a { text-decoration: underline; text-underline-offset: 2px; }
+html[data-theme="dark"][data-contrast="high"] { --ink: #f2f9f0; --muted: #cfdccf; --line: #b9cdb9; --paper: #060f0c; }
+
+/* Month activity heatmap (study dashboard) */
+.study-month{background:#fff;border:1px solid #c9dcc9;border-radius:7px;padding:16px;margin:0 0 16px}
+.study-month-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.study-month-head h4{font:700 14px/1.4 var(--english);color:#294b36;margin:0}
+.study-month-head p{margin:0;font:11px/1.6 var(--english);color:#6f8973}
+.study-month-nav{display:flex;gap:6px}
+.study-month-nav button{min-height:36px;min-width:36px;border:1px solid #9db89a;border-radius:4px;background:#f2f8ee;color:#294b36;font:700 14px var(--english);cursor:pointer}
+.study-month-nav button:disabled{opacity:.4;cursor:default}
+.study-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;list-style:none;padding:0;margin:12px 0}
+.study-month-weekday{font:700 9px var(--english);color:#6f8973;text-align:center;letter-spacing:1px;padding:2px 0}
+.heat{border-radius:4px;aspect-ratio:1;display:grid;place-items:center;font:10px/1 var(--english);color:#3a4b3a;background:#e9efe5;border:1px solid transparent}
+.heat-1{background:#d7ecc3;border-color:#c4dca9}.heat-2{background:#b7dfa0;border-color:#9cc982}.heat-3{background:#8fca6f;border-color:#6fae4f}.heat-4{background:#4e8f44;border-color:#3c7034;color:#f0f7ec}
+.heat-outside{background:transparent;color:#b3bda8;border-color:transparent}
+.heat-future{background:#eef2ea;color:#b9c4b1}
+.study-month-legend{display:flex;align-items:center;gap:6px;font:10px var(--english);color:#6f8973}
+.study-month-legend .heat{width:14px;height:14px;aspect-ratio:auto;display:inline-block}
+.study-month-note{font:10px/1.6 var(--english);color:#738c78;margin:10px 0 0}
+
+/* Accessibility preference toggles (study dashboard) */
+.a11y-prefs{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #c9dcc9;border-radius:7px;padding:16px;margin:0 0 16px}
+.a11y-prefs h4{font:700 14px/1.4 var(--english);color:#294b36;margin:0 0 6px}
+.a11y-prefs p{margin:0;font:11px/1.6 var(--english);color:#6f8973;max-width:460px}
+.a11y-note{font-size:10px !important;margin-top:6px !important}
+.a11y-options{display:flex;gap:8px;flex-wrap:wrap}
+.a11y-options button{min-height:44px;border:1px solid #9db89a;border-radius:5px;background:#f2f8ee;color:#294b36;font:700 11px var(--english);padding:10px 14px;cursor:pointer}
+.a11y-options button[aria-pressed="true"]{background:#294b36;color:#eaf6e4;border-color:#294b36}
+html[data-theme=dark] .study-month, html[data-theme=dark] .a11y-prefs{background:#1d3328;border-color:#48624a}
+html[data-theme=dark] .study-month-head h4, html[data-theme=dark] .a11y-prefs h4{color:#e2f2df}
+html[data-theme=dark] .study-month-head p, html[data-theme=dark] .study-month-note, html[data-theme=dark] .a11y-prefs p, html[data-theme=dark] .study-month-legend{color:#bad1bb}
+html[data-theme=dark] .heat{color:#dcecdf;background:#263e30;border-color:#35563a}
+html[data-theme=dark] .heat-1{background:#2f4a34;border-color:#3f6044}html[data-theme=dark] .heat-2{background:#3d5f36;border-color:#517a49}html[data-theme=dark] .heat-3{background:#4f7a40;border-color:#679a54}html[data-theme=dark] .heat-4{background:#77a35a;border-color:#8fbc6d;color:#0f1f14}
+html[data-theme=dark] .heat-outside, html[data-theme=dark] .heat-future{background:transparent;color:#5f7461;border-color:transparent}
+html[data-theme=dark] .study-month-nav button, html[data-theme=dark] .a11y-options button{background:#263e30;border-color:#48624a;color:#e3ede4}
+html[data-theme=dark] .a11y-options button[aria-pressed="true"]{background:#d3f36b;border-color:#d3f36b;color:#18332b}
+
+/* PWA install button (header) */
+.install-button{background:#eaf2e6;border:1px solid #b9cfae;color:#294b36;border-radius:5px;padding:12px 14px;font:700 11px var(--english);letter-spacing:.4px;cursor:pointer}
+.install-button:hover{background:#dfeadd}
+html[data-theme=dark] .install-button{background:#2b4534;color:#e3ede4;border-color:#49664d}
+@media(max-width:800px){.install-button{margin-left:auto;padding:10px 12px}}
+
+/* Certificate celebration (suppressed automatically under reduced motion) */
+.cert-celebration{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:14px;max-width:min(560px,calc(100% - 32px));background:#0f2c26;color:#eaf6e4;border:1px solid #3f6a52;border-radius:8px;padding:14px 16px;box-shadow:0 18px 50px #0006}
+.celebration-burst{display:flex;gap:2px;color:#d3f36b;font-size:18px}
+.celebration-copy{font:11px/1.6 var(--english);margin:0;color:#dcecdf}
+.cert-celebration-dismiss{background:transparent;border:1px solid #6f8f73;color:#d9ecd0;border-radius:4px;padding:8px 12px;font:700 11px var(--english);cursor:pointer;white-space:nowrap}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduced"]) .celebration-burst span:nth-child(1) { animation: celebration-bob 1.3s ease-in-out infinite; }
+  html:not([data-motion="reduced"]) .celebration-burst span:nth-child(2) { animation: celebration-bob 1.3s ease-in-out .2s infinite; }
+  html:not([data-motion="reduced"]) .celebration-burst span:nth-child(3) { animation: celebration-bob 1.3s ease-in-out .4s infinite; }
+}
+@keyframes celebration-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }

@@ -526,17 +526,19 @@
   <meta name="twitter:title" content="Free Programming Courses &amp; Certificates | Sayanox University">
   <meta name="twitter:description" content="Learn free at your own pace and create a self-reported completion certificate.">
   
-  <script src="theme.js"></script>
+  <script src="theme.js"></script><script src="a11y.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
   <a class="skip-link" href="#courses">Skip to courses</a>
+  <div id="certificateCelebration" class="cert-celebration" role="status" hidden><span class="celebration-burst" aria-hidden="true"><span>✳</span><span>✳</span><span>✳</span></span><p class="celebration-copy"><strong>Certificate created.</strong> <span id="celebrationCourse"></span> It is a self-reported keepsake, not an accredited credential.</p><button type="button" id="dismissCelebration" class="cert-celebration-dismiss">Dismiss</button></div>
   <header class="site-header">
     <div class="nav-wrap wrap">
       <a class="brand" href="#top" aria-label="Sayanox University home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>SAYANOX <small>UNIVERSITY</small></span></a>
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language between English and Bengali">🌐 <span>BN</span></button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">☾ <span>Dark mode</span></button>
+      <button class="install-button" id="installApp" type="button" hidden>⬇ Install app</button>
       <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a class="active" href="#top">Home</a><a href="#courses">Courses</a><a href="#learning-paths">Learning paths</a><a href="#how-it-works">How it works</a><a href="roadmap/">Roadmap</a><a href="#certificate">Certificate</a></nav>
       <a class="nav-cta" href="#courses">Start learning <span>↗</span></a>

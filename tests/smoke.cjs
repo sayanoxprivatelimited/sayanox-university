@@ -423,3 +423,28 @@ assert(!fs.readFileSync('runner-worker.js','utf8').includes('cdnjs.cloudflare.co
   swHandlers.fetch(ev3); await ev3.p; assert.equal(networkCalls,2); assert(!runtimeCache.has(cssReq.url));
   console.log('Smoke tests passed: classroom, projects, notes, quiz, backup validation, certificate and JS runner.');
 })().catch(e => {console.error(e); process.exitCode=1;});
+// PWA install UX, accessibility preferences and reduced-motion celebration.
+const manifestA11y = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const enhancementsSrc = fs.readFileSync('enhancements.js','utf8');
+const a11ySrc = fs.readFileSync('a11y.js','utf8');
+const appSrc = fs.readFileSync('app.js','utf8');
+const stylesSrc = fs.readFileSync('styles.css','utf8');
+const indexSrc = fs.readFileSync('index.html','utf8');
+const swSrc = fs.readFileSync('sw.js','utf8');
+assert(indexSrc.includes('id="installApp"'), 'index.html has the install button');
+assert(indexSrc.includes('id="certificateCelebration"'), 'index.html has the celebration banner');
+assert(indexSrc.includes('id="dismissCelebration"'), 'celebration can be dismissed');
+assert(enhancementsSrc.includes('beforeinstallprompt') && enhancementsSrc.includes('appinstalled'), 'install prompt is wired');
+assert(enhancementsSrc.includes('dismissCelebration'), 'celebration dismissal is wired');
+assert(a11ySrc.includes('sayanox-motion') && a11ySrc.includes('sayanox-contrast'), 'a11y.js persists preferences');
+assert(appSrc.includes('certificateCelebration'), 'certificate creation reveals the celebration');
+assert(stylesSrc.includes('prefers-reduced-motion'), 'reduced-motion media query present');
+assert(stylesSrc.includes('data-contrast="high"'), 'high contrast styles present');
+assert(stylesSrc.includes('heat-4') && stylesSrc.includes('.study-month-grid'), 'month heatmap styles present');
+assert(manifestA11y.icons.some(icon => icon.sizes === '192x192' && icon.src === 'icon-192.png'), 'manifest has 192px PNG icon');
+assert(manifestA11y.icons.some(icon => icon.sizes === '512x512' && icon.src === 'icon-512.png'), 'manifest has 512px PNG icon');
+for (const page of ['index.html','courses.html','about/index.html','advanced/index.html','learning-paths/index.html','verify/index.html','contact/index.html','privacy/index.html','terms/index.html','roadmap/index.html']) {
+  const prefix = page.includes('/') ? '../' : '';
+  assert(fs.readFileSync(page,'utf8').includes(`<script src="${prefix}a11y.js"></script>`), `${page} applies accessibility preferences`);
+}
+assert(swSrc.includes('sayanox-static-v21') && swSrc.includes("'a11y.js'") && swSrc.includes('assets/icon-192.png') && swSrc.includes('assets/icon-512.png'), 'service worker precaches the new assets at v21');

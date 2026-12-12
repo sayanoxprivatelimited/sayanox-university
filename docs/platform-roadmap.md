@@ -91,9 +91,21 @@ placeholder buttons or promises of accreditation.
   derived XP and levels, and achievements. Daily goals and estimated study time
   remain local. XP and achievements reflect current editable progress and can
   decrease on reset. Weekly events can include repeated completion after reset.
+- The dashboard now adds a month-activity heatmap with previous/next-month
+  navigation and a legend, counting the same self-reported completion events as
+  the weekly view. Accessibility preferences are stored on the device and applied
+  before first paint on every page: an explicit reduce-motion toggle (the
+  `prefers-reduced-motion` media query is respected automatically and the toggle
+  can force it either way) and a high-contrast toggle that strengthens palette
+  variables and link underlines. High contrast is not a WCAG certification, and
+  dark-theme components that use explicit colours keep their design. The
+  certificate flow now ends in a dismissible celebration banner whose animation
+  is suppressed under reduce-motion. The site is installable as a PWA on
+  supporting browsers (maskable PNG icons, `beforeinstallprompt` install
+  button, `appinstalled` dismissal). PNG icons were generated to match the
+  brand mark.
 - This is not a leaderboard, verified achievement system, account, or cloud sync.
-  The practice editor has local font size and line-wrapping preferences; broader
-  accessibility preferences and install UX remain future work.
+  The practice editor has local font size and line-wrapping preferences.
 
 ## Cloudflare backend — local experiment only
 
@@ -137,9 +149,11 @@ placeholder buttons or promises of accreditation.
    password management only after a threat model, accessible recovery and 2FA
    review. Never store passwords, tokens or service secrets in client code.
 5. **Motivation and UI:** local-first streaks, goals, weekly activity, XP, levels and achievements
-   exist; later explore richer calendar views, a11y preferences, PWA install UX
-   and reduced-motion-friendly celebration. Public
-   leaderboards require opt-in profiles, moderation and server support.
+   exist; the month-activity heatmap, reduce-motion and high-contrast preferences,
+   and PWA install UX have shipped. Remaining exploration: richer calendar
+   analytics, broader a11y preferences (font scaling, focus styling), reduced
+   motion parity across every animation, and public
+   leaderboards — which require opt-in profiles, moderation and server support.
 6. **Performance and security:** budget asset sizes, monitor real performance
    only with appropriate privacy choices, review caching/offline storage, CSP,
    XSS, abuse limits, CSRF, cookies and dependency scanning. No performance or
