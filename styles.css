@@ -655,3 +655,19 @@ html[data-theme=dark] .install-button{background:#2b4534;color:#e3ede4;border-co
   html:not([data-motion="reduced"]) .celebration-burst span:nth-child(3) { animation: celebration-bob 1.3s ease-in-out .4s infinite; }
 }
 @keyframes celebration-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* Per-course certificate identity (screen chip + print theme) */
+.cert-course-chip{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:10px 12px;border:1px solid #e0e8da;border-left:4px solid var(--cert-accent,#356d48);border-radius:6px;background:#f6f9f0}
+.cert-chip-seal{display:grid;place-items:center;min-width:54px;height:54px;padding:0 8px;border:2px solid var(--cert-accent,#356d48);border-radius:50%;color:var(--cert-accent,#356d48);font:800 12px/1 var(--english);letter-spacing:1px}
+.cert-chip-text strong{display:block;font:700 12px var(--english);color:var(--ink)}
+.cert-chip-text small{display:block;font:10px/1.6 var(--english);color:#5f7264;margin-top:2px}
+html[data-theme=dark] .cert-course-chip{background:#1f3328;border-color:#3a5142;border-left-color:var(--cert-accent,#d3f36b)}
+html[data-theme=dark] .cert-chip-text small{color:#a8bda9}
+@media print {
+  .print-certificate{position:relative;border:3px double var(--cert-accent,#9aab86) !important}
+  .print-certificate h1{color:var(--cert-accent,#203b30) !important}
+  .cert-seal{position:absolute;top:24px;right:24px;width:96px;height:96px;border:3px double var(--cert-accent,#356d48);border-radius:50%;display:grid;place-items:center;color:var(--cert-accent,#356d48);transform:rotate(-12deg)}
+  .cert-seal-inner{width:68px;height:68px;border:1.5px solid var(--cert-accent,#356d48);border-radius:50%;display:grid;place-items:center;font:800 19px var(--english);letter-spacing:1.5px}
+  .print-level{display:inline-block;margin-left:14px;padding:2px 10px;border:1.5px solid var(--cert-accent,#356d48);border-radius:3px;color:var(--cert-accent,#356d48);font:700 9px var(--english);letter-spacing:2px;vertical-align:2px}
+  .print-tagline{font-style:italic;font-size:14px;color:#4a564f;margin:4px 0 0}
+}

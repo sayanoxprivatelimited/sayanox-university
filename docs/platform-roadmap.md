@@ -72,6 +72,11 @@ placeholder buttons or promises of accreditation.
   focused practice including exercises, on top of the guided project; expansion
   courses (3–4 lessons) estimate ~200–280 minutes each. Completion remains
   self-reported and unverifiable.
+- Every course now ships a distinct certificate identity (accent colour,
+  monogram seal, Beginner/Expansion level tag and a one-line tagline), rendered
+  by one data-driven template (`certificateTheme` in `course-details.js`) used by
+  both the on-screen certificate view and the printable certificate. Backup
+  format is unchanged and the ID format (`SU-` + 32 hex chars) is unchanged.
 - The guided project is now a compulsory gate for the course certificate:
   the learner must check off every project step (self-attested, stored in this
   browser) in addition to all lessons and a 70% quiz pass. The certificate view

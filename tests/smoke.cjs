@@ -194,6 +194,9 @@ assert(printed);
 assert(!el('printArea').innerHTML.includes('<Student>'));
 assert(vm.runInContext("textSlots.includes('<Student>')", context));
 assert(el('printArea').innerHTML.includes('Sayan Mahata'));
+assert(el('printArea').innerHTML.includes('cert-seal'));
+assert(el('printArea').innerHTML.includes('BEGINNER COURSE'));
+assert(el('printArea').innerHTML.includes('--cert-accent:#2b5b84'));
 assert(el('printArea').innerHTML.includes('This checks the ID format only. Certificates are self-reported and not independently verified.'));
 assert.equal(JSON.parse(store.get('sayanox-certificates-v1'))[0].id, 'SU-' + '0C'.repeat(16));
 // Certificate creation also requires the knowledge-check pass mark (70%) and the guided-project checklist.
@@ -213,6 +216,16 @@ for (let i = 0; i < tsProjectTasks; i++) {
 }
 vm.runInContext("currentView = 'certificate'; renderDialog();", context);
 assert(el('dialogContent').innerHTML.includes('id="certificateForm"'));
+// Per-course certificate identity (27 unique themes, honest template)
+assert.equal(vm.runInContext('courses.every(c => certificateThemes[c.id])', context), true);
+assert.equal(vm.runInContext('Object.keys(certificateThemes).length', context), 27);
+assert.equal(vm.runInContext('Object.values(certificateThemes).every(t => /^#[0-9a-f]{6}$/i.test(t.accent) && /^[A-Z0-9]{1,4}$/.test(t.monogram) && typeof t.tagline === "string" && t.tagline.length > 5 && t.tagline.length <= 80)', context), true);
+assert.equal(vm.runInContext('new Set(Object.values(certificateThemes).map(t => t.monogram)).size', context), 27);
+assert.equal(vm.runInContext('certificateTheme({id:"python"}).level', context), 'BEGINNER COURSE');
+assert.equal(vm.runInContext('certificateTheme({id:"quantum"}).level', context), 'EXPANSION COURSE');
+assert.equal(vm.runInContext('certificateTheme({id:"unknown-course"}).monogram', context), 'SX');
+assert(el('dialogContent').innerHTML.includes('cert-course-chip'));
+
 // Backup validates known keys and restores only application-owned data.
 store.set('unrelated-app-key','keep');
 const backup = vm.runInContext('collectBackup()', context);
@@ -447,4 +460,4 @@ for (const page of ['index.html','courses.html','about/index.html','advanced/ind
   const prefix = page.includes('/') ? '../' : '';
   assert(fs.readFileSync(page,'utf8').includes(`<script src="${prefix}a11y.js"></script>`), `${page} applies accessibility preferences`);
 }
-assert(swSrc.includes('sayanox-static-v21') && swSrc.includes("'a11y.js'") && swSrc.includes('assets/icon-192.png') && swSrc.includes('assets/icon-512.png'), 'service worker precaches the new assets at v21');
+assert(swSrc.includes('sayanox-static-v22') && swSrc.includes("'a11y.js'") && swSrc.includes('assets/icon-192.png') && swSrc.includes('assets/icon-512.png'), 'service worker precaches the new assets at v22');
