@@ -489,6 +489,8 @@ function printCertificate(name, course) {
   document.getElementById('printArea').innerHTML = `<div class="print-certificate"><div class="print-brand">✳ &nbsp; SAYANOX UNIVERSITY</div><h1>Certificate of Completion</h1><h2>Celebrating your learning journey</h2><p>This certificate is proudly presented to</p><div class="print-name">${slotText(name)}</div><p>for completing the self-paced course</p><h2>${slotText(course.title)}</h2><p>Completed on ${date}</p><p>Certificate ID: ${slotText(id)}</p><p><small>This checks the ID format only. Certificates are self-reported and not independently verified.</small></p><div class="print-signatures"><div>${slotText(name)}<small>STUDENT</small></div><div>Sayan Mahata<small>OWNER, SAYANOX</small></div></div></div>`;
   hydrateTextSlots(document.getElementById('printArea'));
   window.print();
+  const celebration = document.getElementById('certificateCelebration');
+  if (celebration) { const slot = document.getElementById('celebrationCourse'); if (slot) slot.textContent = `${course.title} is ready. Choose “Save as PDF” in the print dialog to keep a copy.`; celebration.hidden = false; }
 }
 document.getElementById('lessonSearchPanel').hidden = false;
 document.getElementById('lessonSearchInput').addEventListener('input', e => renderLessonSearch(e.target.value));

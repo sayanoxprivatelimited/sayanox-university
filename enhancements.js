@@ -193,3 +193,23 @@
 
 // The daily coding challenge now lives in daily-challenge.js and rotates
 // through a public question bank instead of showing one fixed question.
+
+// PWA install UX + certificate celebration dismissal (no inline handlers).
+(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const installButton = document.getElementById('installApp');
+    if (installButton) {
+      let deferredPrompt = null;
+      const setVisible = visible => { installButton.hidden = !visible; };
+      window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); deferredPrompt = event; setVisible(true); });
+      installButton.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        const promptEvent = deferredPrompt; deferredPrompt = null; setVisible(false);
+        try { await promptEvent.prompt(); await promptEvent.userChoice; } catch { /* prompt dismissed or unavailable */ }
+      });
+      window.addEventListener('appinstalled', () => setVisible(false));
+    }
+    const dismiss = document.getElementById('dismissCelebration');
+    if (dismiss) dismiss.addEventListener('click', () => { const banner = document.getElementById('certificateCelebration'); if (banner) banner.hidden = true; });
+  });
+})();

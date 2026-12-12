@@ -45,4 +45,45 @@ store.set('sayanox-weekly-goal','35'); run('loadWeeklyGoal()'); assert.equal(run
 writeFails = true; panel.change({target:{id:'weeklyGoal',value:'6'}}); assert(controls.studySaveStatus.textContent.includes('Weekly goal could not be saved'));
 run('recordStudyLesson()'); assert(controls.studySaveStatus.textContent.includes('Study data could not be saved'));
 run('todayStudy().lessons=10000; recordStudyLesson()'); assert.equal(run('todayStudy().lessons'),10000);
+
+// Month heatmap grid
+assert.equal(run('studyMonth(new Date(2024,1,29)).label'),'February 2024');
+assert.equal(run('studyMonth(new Date(2024,1,29)).weeks.length'),5);
+assert.equal(run('studyMonth(new Date(2024,1,29)).weeks[0][0].day'),'2024-01-29');
+assert.equal(run('studyMonth(new Date(2024,1,29)).weeks[0][0].inMonth'),false);
+assert.equal(run('studyMonth(new Date(2024,1,29)).weeks[4][3].day'),'2024-02-29');
+assert.equal(run('studyMonth(new Date(2024,1,29)).weeks[4][3].inMonth'),true);
+assert.equal(run('studyMonth(new Date(2024,1,29)).weeks.flat().filter(c=>c.inMonth).length'),29);
+assert.equal(run('heatLevel(0)'),0); assert.equal(run('heatLevel(1)'),1); assert.equal(run('heatLevel(3)'),2); assert.equal(run('heatLevel(6)'),3); assert.equal(run('heatLevel(7)'),4);
+run("studyData.days = {'2024-02-14':{lessons:6,seconds:0,met:false}}");
+assert.equal(run('studyMonth(new Date(2024,1,29)).weeks.flat().find(c=>c.day==="2024-02-14").lessons'),6);
+// Dashboard renders the new blocks
+assert(panel.innerHTML.includes('Month activity'));
+assert(panel.innerHTML.includes('id="motionToggle"'));
+assert(panel.innerHTML.includes('id="contrastToggle"'));
+assert(panel.innerHTML.includes('heat heat-'));
+// Month navigation through the click delegation
+panel.click({target:{closest:()=>({dataset:{heatmap:'prev'}, disabled:false}), id:''}});
+assert.equal(run('heatmapOffset'),-1);
+assert(panel.innerHTML.includes(run('studyMonth(new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1)).label')));
+panel.click({target:{closest:()=>({dataset:{heatmap:'next'}, disabled:false}), id:''}});
+assert.equal(run('heatmapOffset'),0);
+panel.click({target:{closest:()=>({dataset:{heatmap:'next'}, disabled:false}), id:''}});
+assert.equal(run('heatmapOffset'),0);
+for (let i=0;i<20;i++) panel.click({target:{closest:()=>({dataset:{heatmap:'prev'}, disabled:false}), id:''}});
+assert.equal(run('heatmapOffset'),-11);
+panel.click({target:{closest:()=>({dataset:{heatmap:'now'}, disabled:false}), id:''}});
+assert.equal(run('heatmapOffset'),0);
+writeFails = false;
+// Accessibility toggles persist to storage
+panel.click({target:{id:'motionToggle', closest:()=>null}});
+assert.equal(store.get('sayanox-motion'),'reduced');
+assert(panel.innerHTML.includes('Reduce motion: on'));
+panel.click({target:{id:'motionToggle', closest:()=>null}});
+assert.equal(store.get('sayanox-motion'),'full');
+panel.click({target:{id:'contrastToggle', closest:()=>null}});
+assert.equal(store.get('sayanox-contrast'),'high');
+assert(panel.innerHTML.includes('High contrast: on'));
+panel.click({target:{id:'contrastToggle', closest:()=>null}});
+assert.equal(store.get('sayanox-contrast'),'standard');
 console.log('Study goals, calendar, rewards and storage tests passed.');
